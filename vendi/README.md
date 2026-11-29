@@ -36,3 +36,10 @@ GitHub Pages serves one custom domain per repository, and this repository alread
 
 ## Leads
 Create a free Formspree form and paste its endpoint into `FORM_ENDPOINT` at the bottom of `index.html`. Until then, the form opens the visitor's email app addressed to `offers@vendicre.com`, which you'll also need to set up once you own the domain.
+
+## Spanish version
+`es/index.html` and `es/probate.html` are generated from the English pages by `tools/make_es.py`.
+- After editing English text, run `python3 tools/make_es.py .` from the repository root.
+- If you change an English sentence the script translates, update its Spanish line in the script too. The script stops and names any English string it can't find, so text never silently stays in English.
+- The tagline "Sold. Simple. Vendí." stays in English on purpose.
+- Lead emails from the Spanish pages arrive with English field values plus `Language: Español`.

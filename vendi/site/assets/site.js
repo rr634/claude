@@ -3,9 +3,25 @@
   // below can be swapped for the private alias FormSubmit provides.
   var FORM_ENDPOINT = "https://formsubmit.co/ajax/richrosaesq@gmail.com";
   var PHONE = "(305) 735-1709";
+  var ES = document.documentElement.lang === 'es';
+  var T = ES ? {
+    open: 'Abrir menú', close: 'Cerrar menú',
+    step1: '<b>Paso 1 de 2</b> &middot; La propiedad', step2: '<b>Paso 2 de 2</b> &middot; ¿Dónde le enviamos su oferta?',
+    needAddr: 'Por favor, escriba la dirección de la propiedad.',
+    needContact: 'Por favor, escriba su nombre, teléfono y un correo válido para poder contactarlo.',
+    ok: 'Recibido. Nuestro equipo de adquisiciones lo llamará muy pronto.',
+    fail: 'Hubo un problema al enviar su solicitud. Por favor, llámenos al '
+  } : {
+    open: 'Open menu', close: 'Close menu',
+    step1: '<b>Step 1 of 2</b> &middot; The property', step2: '<b>Step 2 of 2</b> &middot; Where should we send your offer?',
+    needAddr: 'Please enter the property address.',
+    needContact: 'Please add your name, phone, and a valid email so we can reach you.',
+    ok: 'Got it. Our acquisitions team will call you shortly.',
+    fail: 'Something went wrong sending your request. Please call us at '
+  };
 
   var btn = document.getElementById('menuBtn'), links = document.getElementById('links');
-  function setMenu(o){ links.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); btn.setAttribute('aria-label',o?'Close menu':'Open menu'); document.body.style.overflow=o?'hidden':''; }
+  function setMenu(o){ links.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); btn.setAttribute('aria-label',o?T.close:T.open); document.body.style.overflow=o?'hidden':''; }
   btn.addEventListener('click', function(){ setMenu(!links.classList.contains('open')); });
   links.addEventListener('click', function(e){ if(e.target.closest('a')) setMenu(false); });
 
@@ -28,11 +44,11 @@
   var note = document.getElementById('stepNote');
   function step(n){
     form.classList.remove('s1','s2'); form.classList.add('s'+n);
-    if (note) note.innerHTML = n===1 ? '<b>Step 1 of 2</b> &middot; The property' : '<b>Step 2 of 2</b> &middot; Where should we send your offer?';
+    if (note) note.innerHTML = n===1 ? T.step1 : T.step2;
   }
   step(1);
   document.getElementById('nextBtn').addEventListener('click', function(){
-    if (!document.getElementById('o-addr').value.trim()) { say('Please enter the property address.', true); document.getElementById('o-addr').focus(); return; }
+    if (!document.getElementById('o-addr').value.trim()) { say(T.needAddr, true); document.getElementById('o-addr').focus(); return; }
     msg.style.display='none'; step(2); document.getElementById('o-name').focus();
   });
   document.getElementById('backBtn').addEventListener('click', function(){ msg.style.display='none'; step(1); document.getElementById('o-addr').focus(); });
@@ -42,15 +58,16 @@
     if (form.classList.contains('s1')) { document.getElementById('nextBtn').click(); return; }
     var d = new FormData(form);
     if (!d.get('address') || !d.get('name') || !d.get('phone') || !/^\S+@\S+\.\S+$/.test(d.get('email')||'')) {
-      say('Please add your name, phone, and a valid email so we can reach you.', true); return;
+      say(T.needContact, true); return;
     }
-    if (d.get('_honey')) { form.reset(); say('Got it. Our acquisitions team will call you shortly.'); return; }
+    if (d.get('_honey')) { form.reset(); say(T.ok); return; }
     var btn = document.getElementById('offerBtn'); btn.disabled = true; btn.style.opacity = .7;
     var payload = {
       _subject: 'New Vend\u00ed lead' + (d.get('topic') ? ' (' + d.get('topic') + ')' : '') + ': ' + d.get('address'),
       _template: 'table',
       _captcha: 'false',
       'Topic': d.get('topic') || 'General',
+      'Language': ES ? 'Español' : 'English',
       'Property address': d.get('address'),
       'Property type': d.get('type'),
       'Wants to': d.get('goal'),
@@ -62,8 +79,8 @@
     };
     fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload)})
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || String(j.success) === 'false') throw 0; }); })
-      .then(function(){ form.reset(); step(1); say('Got it. Our acquisitions team will call you shortly.'); })
-      .catch(function(){ say('Something went wrong sending your request. Please call us at ' + PHONE + '.', true); })
+      .then(function(){ form.reset(); step(1); say(T.ok); })
+      .catch(function(){ say(T.fail + PHONE + '.', true); })
       .then(function(){ btn.disabled = false; btn.style.opacity = ''; });
   });
 })();
