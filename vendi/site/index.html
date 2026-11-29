@@ -205,19 +205,23 @@ section{padding:clamp(80px,10vw,128px) 0}
 .yes{color:#16845A}.no{color:#B33A2B}
 .compare-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:18px}
 
-/* Founder */
-.founder{background:var(--white)}
-.founder-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,80px);align-items:center}
-.portrait{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,var(--steel),var(--ink));position:relative;overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.3)}
-/* Add the founder photo: .portrait{background:url(assets/founder.jpg) center/cover} and delete the placeholder <div> inside */
-.portrait .ph{text-align:center;font-size:14px;font-weight:500}
-.portrait .ph svg{width:70px;height:70px;margin:0 auto 10px}
-.portrait .stamp{position:absolute;left:20px;bottom:20px;background:var(--signal);color:var(--white);font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.1em;padding:10px 14px;border-radius:8px}
-.founder blockquote{font-family:var(--head);font-weight:700;font-size:clamp(24px,2.8vw,34px);line-height:1.2;color:var(--ink);letter-spacing:-.015em;margin:20px 0 24px}
-.founder blockquote::before{content:"\201C";display:block;font-size:90px;line-height:.6;color:var(--signal);margin-bottom:10px}
-.founder .sig b{display:block;font-family:var(--head);font-weight:800;font-size:19px;text-transform:uppercase}
-.founder .sig span{color:var(--muted);font-size:15px}
-.founder p.body{color:var(--muted);margin-bottom:28px}
+/* Team */
+.team{background:var(--white)}
+.team-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,80px);align-items:center}
+.exp{background:var(--ink);color:var(--white);border-radius:22px;padding:clamp(32px,4vw,48px);position:relative;overflow:hidden}
+.exp::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,31,.35),transparent 70%)}
+.exp .big{font-family:var(--head);font-weight:900;font-size:clamp(96px,12vw,150px);line-height:.85;letter-spacing:-.04em;color:var(--signal);position:relative}
+.exp .big sup{font-size:.45em;vertical-align:.95em;margin-left:2px}
+.exp .cap{font-family:var(--head);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(20px,2vw,24px);margin:14px 0 26px;line-height:1.15;position:relative}
+.disc{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.disc span{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;font-weight:600;font-size:15px}
+.disc svg{width:20px;height:20px;color:var(--signal);flex:none}
+.team h2{margin:16px 0 18px}
+.team p.body{color:var(--muted);margin-bottom:26px}
+.angles{display:grid;gap:0;border-top:2px solid var(--ink);margin-bottom:28px}
+.angle{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.angle b{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.03em;color:var(--ink)}
+.angle span{color:var(--muted);font-size:15.5px;line-height:1.5}
 
 /* FAQ */
 .faq{max-width:860px;margin:0 auto}
@@ -265,14 +269,13 @@ footer{background:var(--ink);color:rgba(255,255,255,.62);padding:64px 0 32px;fon
   .links.open{opacity:1;pointer-events:auto}
   .links .phone{display:flex}
   .menu-btn{display:block;position:relative;z-index:60}
-  .hero .wrap,.paths,.tough-grid,.founder-grid{grid-template-columns:1fr}
+  .hero .wrap,.paths,.tough-grid,.team-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;border-top:0}
   .step,.step + .step{padding:28px 0;border-left:0;border-top:3px solid var(--ink)}
   .strip .wrap{grid-template-columns:1fr 1fr}
   .strip div:nth-child(3){border-left:0;padding-left:0}
   .strip div{border-top:1px solid rgba(255,255,255,.25)}
   .strip div:nth-child(-n+2){border-top:0}
-  .portrait{aspect-ratio:4/3}
   .mcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(11,22,32,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .mcta .btn{flex:1;padding:14px;font-size:15px}
   .mcta .btn-line{color:var(--white)}
@@ -294,6 +297,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.62);padding:64px 0 32px;fon
   .compare{font-size:14.5px;min-width:560px}
   .compare th,.compare td{padding:14px}
   .foot{grid-template-columns:1fr}
+  .angle{grid-template-columns:1fr;gap:4px}
+  .disc span{padding:12px 10px;font-size:14px}
   .cta-btns,.cta-btns .btn{width:100%}
   summary{font-size:18px}
 }
@@ -509,18 +514,32 @@ footer{background:var(--ink);color:rgba(255,255,255,.62);padding:64px 0 32px;fon
   </div>
 </section>
 
-<!-- FOUNDER: TODO add founder name, photo, and bio -->
-<section class="founder">
-  <div class="wrap founder-grid">
-    <div class="portrait reveal">
-      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Founder photo</div>
-      <span class="stamp">Founder-led. Locally owned.</span>
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="wrap team-grid">
+    <div class="exp reveal">
+      <div class="big">50<sup>+</sup></div>
+      <div class="cap">Years of combined experience<br/>in South Florida real estate</div>
+      <div class="disc">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg>Buying</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Selling</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7"/></svg>Brokerage</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Mortgage</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg>Title</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Local market</span>
+      </div>
     </div>
     <div>
       <span class="kicker reveal">Who you&rsquo;re dealing with</span>
-      <blockquote class="reveal">When you call Vend&iacute;, you talk to the people who make the decision and sign the check. No call centers. No bait-and-switch.</blockquote>
-      <p class="body reveal">We&rsquo;re a South Florida team that buys commercial real estate with our own capital and brokers it for owners who want to go to market. We give you straight numbers and do what we say we&rsquo;ll do.</p>
-      <div class="sig reveal"><b>[Founder Name]</b><span>Founder &amp; CEO, Vendí Commercial</span></div>
+      <h2 class="reveal">Every side of<br/>the deal. <span class="hl">One team.</span></h2>
+      <p class="body reveal">Vend&iacute; is a team of South Florida real estate professionals with more than 50 years of combined experience buying, selling, brokering, financing, and closing commercial property. Most buyers know one piece of the puzzle. We&rsquo;ve worked every seat at the table, which is why we can say yes to deals other buyers walk away from.</p>
+      <div class="angles reveal">
+        <div class="angle"><b>Buying &amp; selling</b><span>We price properties quickly and accurately, and we stand behind our numbers.</span></div>
+        <div class="angle"><b>Brokerage</b><span>If listing will net you more, we&rsquo;ll tell you, and we can take it to market for you.</span></div>
+        <div class="angle"><b>Mortgage</b><span>Loan maturities, payoffs, defaults, and lender negotiations are familiar ground.</span></div>
+        <div class="angle"><b>Title &amp; closing</b><span>We clear liens and title clouds and run the closing so nothing stalls at the finish line.</span></div>
+      </div>
+      <a href="#offer" class="btn btn-ink reveal">Talk to our team</a>
     </div>
   </div>
 </section>
@@ -571,8 +590,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.62);padding:64px 0 32px;fon
       <div><h5>Contact</h5><ul><li><a href="tel:+13057351709">(305) 735-1709</a></li><li><a href="#offer">Send us your property</a></li><li>Miami-Dade &middot; Broward &middot; Palm Beach</li></ul></div>
     </div>
     <div class="legal">
-      <!-- TODO: legal entity names and Florida DBPR brokerage license number -->
-      <span>&copy; <span id="yr">2026</span> Vendí Commercial. Brokerage services provided by [Brokerage Legal Name], a licensed Florida real estate brokerage, License #[XXXXXXX]. Cash purchases are made by [Buying Entity LLC] as principal, not as a broker or agent. Submitting a form does not create an obligation to buy or sell.</span>
+      <span>&copy; <span id="yr">2026</span> Vend&iacute; Commercial. Vend&iacute; purchases property as a principal for its own account, not as a broker or agent for the seller. Listing and brokerage services are provided through a licensed Florida real estate brokerage. A cash offer is not an appraisal or a guarantee of market value. Submitting a form does not create any obligation to buy or sell.</span>
       <span class="eho"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 15 16 5l12 10"/><path d="M7 13v13h18V13"/><path d="M11 17h10M11 21h10"/></svg>Equal Housing Opportunity</span>
     </div>
   </div>

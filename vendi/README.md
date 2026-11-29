@@ -7,8 +7,8 @@ The site works two ways: owners can sell their South Florida commercial property
 ## Before launch: replace placeholders (search `TODO` and `[` in index.html)
 - Phone `(305) 000-0000` / `tel:+13050000000`. It appears in the nav, the call-to-action band, the footer and the sticky phone bar.
 - Email `offers@vendicre.com`, also set as `TO_EMAIL` in the script.
-- Founder name, title and photo (`assets/founder.jpg`) for the "Who you're dealing with" section.
-- Legal footer: the brokerage's legal name and DBPR license number, and the LLC that makes the cash purchases.
+- Team section: it states 50+ years of combined experience across buying, selling, brokerage, mortgage and title. Keep that accurate as the team changes.
+- Legal footer: uses generic wording ("a licensed Florida real estate brokerage"). Florida's advertising rule (61J2-10.025) expects the brokerage's licensed name in ads, so add the name once the brokerage entity is set.
 - Service promises to confirm or change:
   - "48 hours to a written offer"
   - "as little as 14 days to close"
@@ -20,7 +20,6 @@ The site works two ways: owners can sell their South Florida commercial property
 
 ## Photos (optional)
 - Hero: uncomment the `.hero::before` photo line and add `assets/hero.jpg`.
-- Founder: set `.portrait{background:url(assets/founder.jpg) center/cover}`.
 
 ## Going live
 
