@@ -39,6 +39,7 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   var form = document.getElementById('offerForm'), msg = document.getElementById('formMsg');
+  if (!form) return; // pages without the offer form (e.g. guides)
   function say(t, bad){ msg.style.display='block'; msg.style.color = bad ? '#B33A2B' : '#16845A'; msg.textContent=t; }
   // Two-step form: property first, then contact details
   var note = document.getElementById('stepNote');

@@ -315,3 +315,33 @@ form:not(.s1):not(.s2) .back{display:none}
 /* Keep long headlines from squeezing the hero form */
 .hero .wrap>*{min-width:0}
 .hero h1{overflow-wrap:break-word}
+
+/* Guides */
+.wrap.narrow{max-width:820px}
+.guide{padding:clamp(48px,7vw,88px) 0 clamp(72px,9vw,110px);background:var(--white)}
+.guide h1{font-size:clamp(34px,4.6vw,54px);font-weight:900;text-transform:uppercase;margin:14px 0 12px;line-height:1.02}
+.guide h2{font-size:clamp(24px,2.6vw,30px);margin:44px 0 14px;text-transform:none;letter-spacing:-.01em}
+.guide p,.guide li{color:var(--text);font-size:17.5px;line-height:1.7}
+.guide p{margin-bottom:14px}
+.guide ul,.guide ol{padding-left:22px;margin-bottom:16px;display:grid;gap:8px}
+.guide a:not(.btn){color:var(--signal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.guide .compare-wrap{margin:18px 0 10px}
+.guide .compare{min-width:520px;font-size:15.5px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted)!important;font-weight:500!important}
+.updated{font-size:14px;color:var(--muted)}
+.answer{background:var(--concrete);border-left:5px solid var(--signal);border-radius:12px;padding:22px 24px;margin:26px 0 8px}
+.answer b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--signal)}
+.answer p{margin:8px 0 0;font-size:18px}
+.guide-cta{background:var(--ink);color:var(--white);border-radius:16px;padding:26px;margin:40px 0 10px;display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.guide-cta b{font-family:var(--head);font-size:20px}
+.guide-cta p{color:rgba(255,255,255,.72);margin:6px 0 0;font-size:15.5px}
+.gc-btns{display:flex;gap:10px;flex-wrap:wrap}
+.guide-cta .btn-ink{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.guide .faq{margin:0}
+.more{list-style:none;padding:0!important}
+.guide .disclaim{text-align:left;margin:36px 0 0;font-size:13.5px;color:var(--muted)}
+.guides-grid{grid-template-columns:repeat(3,1fr)}
+.guides-grid .type h4{font-size:19px;line-height:1.2;text-transform:none;margin-bottom:10px}
+.guides-grid .read{display:inline-block;margin-top:14px;font-weight:700;color:var(--signal);font-size:15px}
+@media (max-width:900px){.guides-grid{grid-template-columns:1fr}}

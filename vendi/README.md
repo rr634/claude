@@ -43,3 +43,11 @@ Create a free Formspree form and paste its endpoint into `FORM_ENDPOINT` at the 
 - If you change an English sentence the script translates, update its Spanish line in the script too. The script stops and names any English string it can't find, so text never silently stays in English.
 - The tagline "Sold. Simple. Vendí." stays in English on purpose.
 - Lead emails from the Spanish pages arrive with English field values plus `Language: Español`.
+
+## Seller guides and structured data
+- Guides live in `tools/build_guides.py` (content and template). After editing it, or after changing the header or footer in `index.html`, rebuild in this order:
+  1. `python3 tools/build_guides.py .`
+  2. `python3 tools/make_es.py .`
+  3. `python3 tools/faq_schema.py index.html probate.html es/index.html es/probate.html`
+- `robots.txt` welcomes search and AI crawlers. `llms.txt` summarizes Vendí for AI systems. `sitemap.xml` lists every page.
+- Marketing and AI-search steps that need you personally are in `marketing/ai-search-playbook.md`; IndexNow links are in `marketing/indexnow-links.md`.

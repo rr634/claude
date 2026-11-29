@@ -68,6 +68,7 @@ COMMON = [
     ('>Get a cash offer</a>', '>Oferta en efectivo</a>'),
     ('>List with us</a>', '>Liste con nosotros</a>'),
     ('>Probate &amp; estates</a>', '>Sucesiones y herencias</a>'),
+    ('<a href="guides.html">Seller guides</a>', '<a href="../guides.html" hreflang="en">Guías para vendedores (en inglés)</a>'),
     ('>How it works</a>', '>Cómo funciona</a>'),
     ('>FAQ</a></li>', '>Preguntas</a></li>'),
     ('<h5>We buy</h5>', '<h5>Compramos</h5>'),
