@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eight at Rio — 4×4 Sign A (Rendering)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* 48" × 48" finished, with 0.25" bleed on every side = 48.5" × 48.5" artboard.
+     Keep live text and the QR code inside the 1.5" safe margin. */
+  @page{size:48.5in 48.5in;margin:0}
+  :root{--paper:#F4F1EC;--concrete:#E7E2D9;--ink:#171716;--ink-dim:#55534F;--oak:#A9703F}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{width:48.5in;height:48.5in;background:var(--paper);color:var(--ink);font-family:"Montserrat",sans-serif;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .img{position:absolute;left:0;top:0;width:48.5in;height:21.75in;background:url("assets/rendering-print.jpg") center 58%/cover no-repeat}
+  .img::after{content:"";position:absolute;inset:auto 0 0;height:2.5in;background:linear-gradient(to top,rgba(23,23,22,.35),transparent)}
+  .img .cap{position:absolute;right:1.75in;bottom:.45in;font-size:.3in;letter-spacing:.18em;text-transform:uppercase;color:#fff;opacity:.9}
+  .rule{position:absolute;left:0;top:21.75in;width:48.5in;height:.22in;background:var(--oak)}
+  .body{position:absolute;left:1.75in;right:1.75in;top:23.1in;bottom:1.75in;display:grid;grid-template-columns:1fr 15.25in;gap:2.2in}
+  .mark{text-transform:uppercase;line-height:1}
+  .mark b{display:block;font-weight:300;font-size:5.6in;letter-spacing:.34em;margin-left:-.06in}
+  .mark span{display:block;font-weight:400;font-size:2.1in;letter-spacing:.3em;margin-top:.3in}
+  .place{margin:.75in 0 0;font-weight:500;font-size:.62in;letter-spacing:.42em;text-transform:uppercase;color:var(--ink-dim)}
+  .place i{font-style:normal;margin:0 .35em;opacity:.5}
+  .facts{margin:1.1in 0 0;padding:0;list-style:none;border-top:.04in solid rgba(23,23,22,.25)}
+  .facts li{display:flex;align-items:baseline;gap:.5in;padding:.36in 0;border-bottom:.04in solid rgba(23,23,22,.25);font-size:.78in;font-weight:400;letter-spacing:.06em}
+  .facts li b{font-weight:200;font-size:1.25in;min-width:2.3in;letter-spacing:0}
+  .qrcol{display:flex;flex-direction:column;align-items:stretch}
+  .cta{font-weight:600;font-size:.86in;letter-spacing:.24em;text-transform:uppercase;line-height:1.15;margin:0}
+  .cta small{display:block;margin-top:.22in;font-weight:400;font-size:.52in;letter-spacing:.16em;color:var(--ink-dim)}
+  .qr{margin-top:.7in;background:#fff;padding:1in;border:.05in solid var(--ink)}
+  .qr img{display:block;width:100%;height:auto}
+  .url{margin:.55in 0 0;text-align:center;font-weight:500;font-size:1.25in;letter-spacing:.14em}
+  .foot{position:absolute;left:1.75in;right:1.75in;bottom:1.75in;display:flex;justify-content:space-between;align-items:flex-end;gap:1in;border-top:.04in solid rgba(23,23,22,.25);padding-top:.4in}
+  .dev{font-size:.42in;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+  .legal{font-size:.27in;line-height:1.45;color:var(--ink-dim);max-width:24in;text-align:right;letter-spacing:.01em}
+  .facts-wrap{padding-bottom:2.2in}
+</style>
+</head>
+<body>
+  <div class="img"><span class="cap">Conceptual rendering</span></div>
+  <div class="rule"></div>
+  <div class="body">
+    <div class="facts-wrap">
+      <div class="mark"><b>Eight</b><span>At Rio</span></div>
+      <p class="place">Rio Vista<i>|</i>Fort Lauderdale</p>
+      <ul class="facts">
+        <li><b>8</b>Private residences</li>
+        <li><b>18′</b>Clear garage galleries</li>
+        <li><b>25′</b>Gated motor court</li>
+      </ul>
+    </div>
+    <div class="qrcol">
+      <p class="cta">Priority access<small>Scan to join the interest list</small></p>
+      <div class="qr"><img src="assets/qr-rio8-sign.svg" alt="QR code linking to rio8.com"></div>
+      <p class="url">rio8.com</p>
+    </div>
+  </div>
+  <div class="foot">
+    <span class="dev">Richard N. Rosa, P.A.</span>
+    <span class="legal">Conceptual rendering; design subject to change and City approval. This is not an offer to sell or a solicitation of an offer to buy. No reservation or contract will be accepted until the developer has complied with Chapter 718, Florida Statutes. Equal Housing Opportunity.</span>
+  </div>
+</body>
+</html>

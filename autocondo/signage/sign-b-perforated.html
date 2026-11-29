@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eight at Rio — 4×4 Sign B (Perforated Steel)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* 48" × 48" finished, with 0.25" bleed on every side = 48.5" × 48.5" artboard.
+     All-vector design (no photo) — prints razor sharp at any size. */
+  @page{size:48.5in 48.5in;margin:0}
+  :root{--steel:#1A1B1C;--bone:#F4F1EC;--bone-dim:#BDB8AF;--oak:#B67C49}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{width:48.5in;height:48.5in;background:var(--steel);color:var(--bone);font-family:"Montserrat",sans-serif;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* perforated-steel screen, echoing the facade */
+  .screen{position:absolute;inset:0 0 auto 0;height:25in;
+    background:radial-gradient(circle,rgba(244,241,236,.13) 0 .26in,transparent .28in) 0 0/1.1in 1.1in}
+  .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,27,28,0) 40%,var(--steel) 100%)}
+  .wm{position:absolute;left:0;right:0;top:6.2in;text-align:center;text-transform:uppercase;line-height:1}
+  .wm b{display:block;font-weight:300;font-size:7.4in;letter-spacing:.36em;margin-right:-.36em}
+  .wm span{display:block;font-weight:400;font-size:2.6in;letter-spacing:.32em;margin:.45in -.32em 0 0}
+  .wm p{margin:1in 0 0;font-weight:500;font-size:.66in;letter-spacing:.46em;color:var(--bone-dim)}
+  .wm p i{font-style:normal;margin:0 .4em;opacity:.5}
+  .rule{position:absolute;left:50%;top:24.6in;width:6in;height:.14in;margin-left:-3in;background:var(--oak)}
+  .low{position:absolute;left:1.75in;right:1.75in;top:26.6in;bottom:4.4in;display:grid;grid-template-columns:1fr 14.5in;gap:2.2in;align-items:center}
+  .pitch h2{margin:0;font-weight:200;font-size:2.15in;line-height:1.08;letter-spacing:.01em}
+  .pitch h2 strong{font-weight:500}
+  .pitch ul{margin:.9in 0 0;padding:0;list-style:none}
+  .pitch li{font-size:.74in;letter-spacing:.14em;text-transform:uppercase;padding:.26in 0;border-top:.035in solid rgba(244,241,236,.22);font-weight:400}
+  .pitch li:last-child{border-bottom:.035in solid rgba(244,241,236,.22)}
+  .qrbox{background:var(--bone);color:#171716;padding:.9in .9in .75in;text-align:center}
+  .qrbox img{display:block;width:100%;height:auto}
+  .qrbox .cta{margin:.6in 0 0;font-weight:600;font-size:.6in;letter-spacing:.22em;text-transform:uppercase}
+  .qrbox .url{margin:.2in 0 0;font-weight:500;font-size:1.05in;letter-spacing:.12em}
+  .foot{position:absolute;left:1.75in;right:1.75in;bottom:1.75in;display:flex;justify-content:space-between;align-items:flex-end;gap:1in;border-top:.035in solid rgba(244,241,236,.22);padding-top:.4in}
+  .dev{font-size:.42in;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+  .legal{font-size:.27in;line-height:1.45;color:var(--bone-dim);max-width:25in;text-align:right}
+</style>
+</head>
+<body>
+  <div class="screen"></div>
+  <div class="wm"><b>Eight</b><span>At Rio</span><p>Rio Vista<i>|</i>Fort Lauderdale</p></div>
+  <div class="rule"></div>
+  <div class="low">
+    <div class="pitch">
+      <h2>Eight residences.<br><strong>Built for the collection.</strong></h2>
+      <ul>
+        <li>18′ clear garage galleries</li>
+        <li>Mezzanine living above</li>
+        <li>Private gated motor court</li>
+      </ul>
+    </div>
+    <div class="qrbox">
+      <img src="assets/qr-rio8-sign.svg" alt="QR code linking to rio8.com">
+      <p class="cta">Scan for priority access</p>
+      <p class="url">rio8.com</p>
+    </div>
+  </div>
+  <div class="foot">
+    <span class="dev">Richard N. Rosa, P.A.</span>
+    <span class="legal">Design subject to change and City approval. This is not an offer to sell or a solicitation of an offer to buy. No reservation or contract will be accepted until the developer has complied with Chapter 718, Florida Statutes. Equal Housing Opportunity.</span>
+  </div>
+</body>
+</html>

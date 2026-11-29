@@ -899,9 +899,11 @@
     var TO='rr@richardrosalaw.com', ENDPOINT='https://formsubmit.co/ajax/'+TO;
     var v=function(id){ var el=document.getElementById(id); return el?el.value.trim():''; };
     var interests=function(){ return [].map.call(f.querySelectorAll('input[name="interests"]:checked'),function(c){ return c.value; }).join(', '); };
-    var subject=function(){ return 'Eight at Rio — Inquiry: '+v('name'); };
+    var subject=function(){ return 'Eight at Rio — Inquiry: '+v('name')+(SOURCE==='sign'?' (sign QR)':''); };
+    // Lead source: ?src=sign on the QR signs, otherwise 'website'
+    var SOURCE=(function(){ try{ return (new URLSearchParams(location.search).get('src')||'website').replace(/[^a-z0-9-]/gi,'').slice(0,30)||'website'; }catch(e){ return 'website'; } })();
     function mailtoFallback(){
-      var body=['Name: '+v('name'),'Email: '+v('email'),'Phone: '+v('phone'),'Configuration: '+(v('residence')||'No preference'),'Interests: '+interests(),'','Collection:',v('collection')].join('\n');
+      var body=['Name: '+v('name'),'Email: '+v('email'),'Phone: '+v('phone'),'Configuration: '+(v('residence')||'No preference'),'Source: '+SOURCE,'Interests: '+interests(),'','Collection:',v('collection')].join('\n');
       window.location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body);
     }
     f.addEventListener('submit',function(e){
@@ -909,7 +911,7 @@
       if(!v('name')||!/^\S+@\S+\.\S+$/.test(v('email'))){ note.style.color='#D8A673'; note.textContent='Please add your name and a valid email so we can reach you.'; return; }
       var btn=f.querySelector('button[type="submit"]'), label=btn.innerHTML;
       btn.disabled=true; btn.textContent='Sending…'; note.style.color=''; note.textContent='';
-      var data=new FormData(f); data.delete('interests'); data.append('interests',interests());
+      var data=new FormData(f); data.delete('interests'); data.append('interests',interests()); data.append('source',SOURCE);
       data.append('_subject',subject()); data.append('_template','table'); data.append('_captcha','false');
       fetch(ENDPOINT,{method:'POST',body:data,headers:{'Accept':'application/json'}})
         .then(function(r){ if(!r.ok) throw new Error('bad status'); return r.json(); })
