@@ -41,7 +41,7 @@
 </head>
 <body>
 
-<div class="topbar">Own commercial property in Florida? <a href="#offer">Get a written cash offer</a>, with no obligation.</div>
+<div class="topbar">Own commercial property in Florida? <a href="#offer">Get a written cash offer in 48 hours</a>, or text us at <a href="sms:+13057351709">(305) 735-1709</a>.</div>
 
 <header class="nav">
   <div class="wrap">
@@ -92,21 +92,25 @@
       <h3>Get your cash offer</h3>
       <p class="sub">Tell us about the property. A real person on our acquisitions team will call you, usually the same day.</p>
       <form id="offerForm" novalidate>
-        <div class="full"><label for="o-addr">Property address</label><input id="o-addr" name="address" autocomplete="street-address" placeholder="123 Main St, Fort Lauderdale" required /></div>
-        <div><label for="o-type">Property type</label>
+        <p class="full stepnote" id="stepNote" aria-live="polite"><b>Step 1 of 2</b> &middot; The property</p>
+        <div class="full" data-step="1"><label for="o-addr">Property address</label><input id="o-addr" name="address" autocomplete="street-address" placeholder="123 Main St, Fort Lauderdale" required /></div>
+        <div data-step="1"><label for="o-type">Property type</label>
           <select id="o-type" name="type">
             <option>Retail / strip center</option><option>Office</option><option>Industrial / warehouse</option><option>Multifamily (5+ units)</option><option>Mixed-use</option><option>Land / development site</option><option>Hospitality / motel</option><option>Other</option>
           </select></div>
-        <div><label for="o-goal">I&rsquo;d like to</label>
+        <div data-step="1"><label for="o-goal">I&rsquo;d like to</label>
           <select id="o-goal" name="goal"><option>Sell for cash</option><option>List with a broker</option><option>Compare both</option></select></div>
-        <div class="full"><label for="o-name">Your name</label><input id="o-name" name="name" autocomplete="name" required /></div>
-        <div><label for="o-phone">Phone</label><input id="o-phone" name="phone" type="tel" autocomplete="tel" required /></div>
-        <div><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="full" data-step="1"><button class="btn btn-signal" type="button" id="nextBtn">Get My Offer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="full" data-step="2"><label for="o-name">Your name</label><input id="o-name" name="name" autocomplete="name" required /></div>
+        <div data-step="2"><label for="o-phone">Phone</label><input id="o-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+        <div data-step="2"><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required /></div>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
-        <div class="full"><button class="btn btn-signal" type="submit" id="offerBtn">Get My Cash Offer
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="full" data-step="2"><button class="btn btn-signal" type="submit" id="offerBtn">Get My Cash Offer
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="back" type="button" id="backBtn">&larr; Back</button></div>
       </form>
       <p class="form-msg" id="formMsg" role="status"></p>
+      <p class="alt-contact">Prefer to talk? <a href="tel:+13057351709">Call</a> or <a href="sms:+13057351709">text</a> <b>(305) 735-1709</b></p>
       <p class="fine">Confidential. We never share your information or list your property without your permission.</p>
     </div>
   </div>
@@ -318,10 +322,15 @@
 <!-- CTA -->
 <section class="cta">
   <div class="wrap">
-    <h2 class="reveal">Sold. Simple. <span style="color:var(--ink)">Vend&iacute;.</span></h2>
+    <div>
+      <p class="cta-tag reveal">Sold. Simple. Vend&iacute;.</p>
+      <h2 class="reveal">Get your number in 48 hours.</h2>
+      <ul class="cta-points reveal"><li>No obligation</li><li>No commissions</li><li>No repairs or cleanup</li><li>Tenants and all</li></ul>
+    </div>
     <div class="cta-btns reveal">
-      <a href="#offer" class="btn btn-ink">Get My Cash Offer</a>
+      <a href="#offer" class="btn btn-ink">Get My Cash Offer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="tel:+13057351709" class="btn btn-line">Call (305) 735-1709</a>
+      <a href="sms:+13057351709" class="btn btn-line">Text us a photo of the property</a>
     </div>
   </div>
 </section>
@@ -348,7 +357,8 @@
 
 <div class="mcta">
   <a href="tel:+13057351709" class="btn btn-line">Call</a>
-  <a href="#offer" class="btn btn-signal">Get Cash Offer</a>
+  <a href="sms:+13057351709" class="btn btn-line">Text</a>
+  <a href="#offer" class="btn btn-signal">Get Offer</a>
 </div>
 
 <script src="assets/site.js"></script>
