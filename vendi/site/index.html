@@ -22,7 +22,6 @@
   "name": "Vendí Commercial",
   "url": "https://vendicre.com/",
   "logo": "https://vendicre.com/assets/favicon.svg",
-  "email": "offers@vendicre.com",
   "description": "Direct buyer and brokerage for commercial real estate in South Florida: retail, office, industrial, multifamily, mixed-use, and land.",
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Miami-Dade County, Florida" },
@@ -363,7 +362,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.62);padding:64px 0 32px;fon
         <div class="full"><label for="o-name">Your name</label><input id="o-name" name="name" autocomplete="name" required /></div>
         <div><label for="o-phone">Phone</label><input id="o-phone" name="phone" type="tel" autocomplete="tel" required /></div>
         <div><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required /></div>
-        <div class="full"><button class="btn btn-signal" type="submit">Get My Cash Offer
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+        <div class="full"><button class="btn btn-signal" type="submit" id="offerBtn">Get My Cash Offer
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       </form>
       <p class="form-msg" id="formMsg" role="status"></p>
@@ -567,7 +567,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.62);padding:64px 0 32px;fon
       </div>
       <div><h5>Sell</h5><ul><li><a href="#offer">Get a cash offer</a></li><li><a href="#options">List with us</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h5>We buy</h5><ul><li><a href="#buy">Retail &amp; office</a></li><li><a href="#buy">Industrial</a></li><li><a href="#buy">Multifamily</a></li><li><a href="#buy">Land</a></li></ul></div>
-      <div><h5>Contact</h5><ul><li><a href="tel:+13050000000">(305) 000-0000</a></li><li><a href="mailto:offers@vendicre.com">offers@vendicre.com</a></li><li>Miami-Dade &middot; Broward &middot; Palm Beach</li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="tel:+13050000000">(305) 000-0000</a></li><li><a href="#offer">Send us your property</a></li><li>Miami-Dade &middot; Broward &middot; Palm Beach</li></ul></div>
     </div>
     <div class="legal">
       <!-- TODO: legal entity names and Florida DBPR brokerage license number -->
@@ -585,8 +585,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.62);padding:64px 0 32px;fon
 <script>
 (function(){
   // Optional: paste a Formspree / Basin / Getform endpoint to receive leads directly.
-  var FORM_ENDPOINT = "";
-  var TO_EMAIL = "offers@vendicre.com";
+  // Leads are delivered by FormSubmit (formsubmit.co). After activation, the email
+  // below can be swapped for the private alias FormSubmit provides.
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/richrosaesq@gmail.com";
+  var PHONE = "(305) 000-0000";
 
   var btn = document.getElementById('menuBtn'), links = document.getElementById('links');
   function setMenu(o){ links.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); btn.setAttribute('aria-label',o?'Close menu':'Open menu'); document.body.style.overflow=o?'hidden':''; }
@@ -614,15 +616,26 @@ footer{background:var(--ink);color:rgba(255,255,255,.62);padding:64px 0 32px;fon
     if (!d.get('address') || !d.get('name') || !d.get('phone') || !/^\S+@\S+\.\S+$/.test(d.get('email')||'')) {
       say('Please fill in the address, your name, phone, and a valid email.', true); return;
     }
-    if (FORM_ENDPOINT) {
-      fetch(FORM_ENDPOINT, {method:'POST', body:d, headers:{Accept:'application/json'}})
-        .then(function(r){ if(!r.ok) throw 0; form.reset(); say('Got it. Our acquisitions team will call you shortly.'); })
-        .catch(function(){ say('Something went wrong. Please call us or email ' + TO_EMAIL + '.', true); });
-    } else {
-      var body = ['Property: '+d.get('address'),'Type: '+d.get('type'),'Goal: '+d.get('goal'),'Name: '+d.get('name'),'Phone: '+d.get('phone'),'Email: '+d.get('email')].join('\n');
-      window.location.href = 'mailto:'+TO_EMAIL+'?subject='+encodeURIComponent('Offer request: '+d.get('address'))+'&body='+encodeURIComponent(body);
-      say('Your email app should open with the details ready to send.');
-    }
+    if (d.get('_honey')) { form.reset(); say('Got it. Our acquisitions team will call you shortly.'); return; }
+    var btn = document.getElementById('offerBtn'); btn.disabled = true; btn.style.opacity = .7;
+    var payload = {
+      _subject: 'New Vend\u00ed lead: ' + d.get('address'),
+      _template: 'table',
+      _captcha: 'false',
+      'Property address': d.get('address'),
+      'Property type': d.get('type'),
+      'Wants to': d.get('goal'),
+      'Name': d.get('name'),
+      'Phone': d.get('phone'),
+      'Email': d.get('email'),
+      _replyto: d.get('email'),
+      'Submitted from': location.href
+    };
+    fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || String(j.success) === 'false') throw 0; }); })
+      .then(function(){ form.reset(); say('Got it. Our acquisitions team will call you shortly.'); })
+      .catch(function(){ say('Something went wrong sending your request. Please call us at ' + PHONE + '.', true); })
+      .then(function(){ btn.disabled = false; btn.style.opacity = ''; });
   });
 })();
 </script>
