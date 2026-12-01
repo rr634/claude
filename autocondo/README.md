@@ -31,8 +31,8 @@ card. A second tab shows the aerial site-plan rendering.
 
 ## Still to confirm
 
-- Lift placement: the CAD plan hatches the lift bays toward the back, under the about 12′ mezzanine. Stacking
-  really works in the about 25′ gallery at the front, which is also what the renderings show. Confirm with the architect.
+- Lift placement: per the owner, the about 25′ clear volume is at the front (glass and court side), so the site plan,
+  model diagrams and section show the lift bays there. The CAD plan still hatches them toward the back, so update the CAD to match.
 
 - "Three configurations" is read as Interior (B), Corner (A) and Premier Corner (A with an elevator,
   at the street end). Confirm that matches the intent.
