@@ -2,8 +2,8 @@
 
 Single-page marketing site for **Eight at Rio**: eight residences on SE 12th Street in Rio Vista,
 Fort Lauderdale (Richard N. Rosa, P.A.). It was rebranded around the updated design: board-formed
-concrete, perforated blackened steel, warm oak and full-height glass, with an 18′ clear garage gallery
-at grade, a mezzanine above and an optional rooftop.
+concrete, perforated blackened steel, warm oak and full-height glass. Each residence has a double-height gallery about
+25′ clear behind the glass, a mezzanine set at about 12′ over the rear (the living level) and an optional rooftop.
 
 - `site/index.html` — the whole site (HTML, CSS and JS inline, no build step)
 - `site/assets/` — renderings cut from the owner's presentation board, plus location photography
@@ -30,6 +30,9 @@ storage, motor court, landscape, dimensions). Clicking or hovering a residence f
 card. A second tab shows the aerial site-plan rendering.
 
 ## Still to confirm
+
+- Lift placement: the CAD plan hatches the lift bays toward the back, under the about 12′ mezzanine. Stacking
+  really works in the about 25′ gallery at the front, which is also what the renderings show. Confirm with the architect.
 
 - "Three configurations" is read as Interior (B), Corner (A) and Premier Corner (A with an elevator,
   at the street end). Confirm that matches the intent.

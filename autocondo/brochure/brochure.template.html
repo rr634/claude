@@ -54,7 +54,7 @@
 
   /* ---------- 2 · Idea ---------- */
   .idea .safe{display:grid;grid-template-columns:1.15fr 1fr;gap:.6in;align-items:start;padding-top:.3in}
-  .idea blockquote{margin:.25in 0 0;font-family:"Montserrat",sans-serif;font-weight:200;font-size:25pt;line-height:1.22;max-width:6in}
+  .idea blockquote{margin:.25in 0 0;font-family:"Montserrat",sans-serif;font-weight:200;font-size:21pt;line-height:1.22;max-width:6in}
   .idea blockquote em{font-style:normal;font-weight:400}
   .figs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:.35in}
   .figs div{padding:.18in 0 .14in;border-bottom:1px solid var(--line)}
@@ -67,6 +67,9 @@
   .pillars div+div{padding-left:.2in;border-left:1px solid var(--line)}
   .pillars p{margin-top:.06in;font-size:8pt;line-height:1.45;color:var(--ink-dim)}
 
+  .secbox{margin-top:.32in;color:var(--ink)}
+  .secbox .section-dwg{width:100%;height:auto;max-height:2.55in;display:block}
+  .secbox .cap{margin-top:.04in}
   /* ---------- 3 · Architecture ---------- */
   .arch .safe{display:grid;grid-template-columns:2.7in 1fr;gap:.45in}
   .arch .col p.lede{margin-top:.2in;font-size:9.5pt}
@@ -163,14 +166,56 @@
     <div>
       <p class="kicker">The Idea</p>
       <blockquote>Architecture for the collector. <em>A residence built around the car</em>, and finished for the life lived above it.</blockquote>
+      <div class="secbox"><svg class="section-dwg" viewBox="0 0 560 330" role="img" aria-label="Building section: a double-height gallery about 25 feet clear behind the glass front on the motor court, and a mezzanine set at about 12 feet over the rear half with the living level above it">
+  <defs>
+    <symbol id="carSide" viewBox="0 0 150 46"><path d="M4 38 C3 30 8 26 22 24 L46 12 C56 7 92 7 104 12 L122 22 C138 24 147 28 147 36 L147 40 L4 40 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="40" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="118" cy="40" r="8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+  <g fill="none" stroke="currentColor">
+    <line x1="10" y1="300" x2="550" y2="300" stroke-width="2"/>
+    <!-- shell: back wall, roof, mezzanine slab -->
+    <path d="M70 300 V40 H452" stroke-width="3"/>
+    <rect x="70" y="168" width="192" height="10" fill="currentColor" fill-opacity=".85" stroke="none"/>
+    <line x1="262" y1="168" x2="262" y2="140" stroke-width="1.5"/>
+    <line x1="262" y1="140" x2="250" y2="140" stroke-width="1.5"/>
+    <!-- glass front on the court -->
+    <line x1="452" y1="40" x2="452" y2="300" stroke="#A9703F" stroke-width="3"/>
+    <g stroke="#A9703F" stroke-opacity=".5"><line x1="452" y1="100" x2="458" y2="100"/><line x1="452" y1="170" x2="458" y2="170"/><line x1="452" y1="240" x2="458" y2="240"/></g>
+    <!-- rooftop option -->
+    <path d="M90 40 V22 H430 V40" stroke-dasharray="4 4" stroke-opacity=".5"/>
+    <!-- lift posts in gallery -->
+    <line x1="290" y1="300" x2="290" y2="120" stroke-opacity=".45" stroke-width="2"/><line x1="430" y1="300" x2="430" y2="120" stroke-opacity=".45" stroke-width="2"/>
+    <line x1="286" y1="214" x2="434" y2="214" stroke-opacity=".45" stroke-width="3"/><line x1="286" y1="128" x2="434" y2="128" stroke-opacity=".45" stroke-width="3"/>
+  </g>
+  <g style="color:currentColor" opacity=".8">
+    <use href="#carSide" x="290" y="252" width="140" height="44"/>
+    <use href="#carSide" x="290" y="166" width="140" height="44"/>
+    <use href="#carSide" x="290" y="80" width="140" height="44" opacity=".55"/>
+    <use href="#carSide" x="100" y="252" width="140" height="44" opacity=".55"/>
+  </g>
+  <!-- dimensions -->
+  <g stroke="#A9703F" stroke-width="1"><line x1="490" y1="42" x2="490" y2="298"/><line x1="484" y1="42" x2="496" y2="42"/><line x1="484" y1="298" x2="496" y2="298"/>
+    <line x1="40" y1="178" x2="40" y2="298"/><line x1="34" y1="178" x2="46" y2="178"/><line x1="34" y1="298" x2="46" y2="298"/></g>
+  <g font-family="Montserrat, sans-serif" fill="currentColor" letter-spacing="1.5">
+    <text x="502" y="166" font-size="15" fill="#A9703F" font-weight="300">± 25′</text>
+    <text x="502" y="182" font-size="7" fill-opacity=".7">CLEAR</text>
+    <text x="30" y="236" font-size="13" fill="#A9703F" font-weight="300" text-anchor="end" transform="rotate(-90 30 236)">± 12′</text>
+    <text x="166" y="100" font-size="9" text-anchor="middle">LIVING · MEZZANINE</text>
+    <text x="166" y="114" font-size="6.5" text-anchor="middle" fill-opacity=".6">KITCHEN · BATH · LOUNGE</text>
+    <text x="360" y="64" font-size="9" text-anchor="middle">THE GALLERY</text>
+    <text x="166" y="244" font-size="6.5" text-anchor="middle" fill-opacity=".6">GARAGE BELOW</text>
+    <text x="260" y="16" font-size="6.5" text-anchor="middle" fill-opacity=".55">ROOFTOP · OPTION</text>
+    <text x="510" y="316" font-size="7" text-anchor="middle" fill-opacity=".7">COURT →</text>
+    <text x="261" y="318" font-size="6.5" text-anchor="middle" fill-opacity=".55">REAR · · · · · · · · · · · · · · · · · · · · · · GLASS FRONT</text>
+  </g>
+</svg><div class="cap"><span>The section · gallery ± 25′ clear · mezzanine ± 12′</span><i>Diagrammatic</i></div></div>
     </div>
     <div>
-      <p class="lede">Eight at Rio is a gated enclave of eight residences on SE 12th Street in Rio Vista, Fort Lauderdale. Each one opens onto a private 25-foot motor court through a full-height glass front. At grade is an 18-foot clear gallery for the collection, sized for lifts. Above it is a mezzanine for living, working and entertaining, with the option to take life up to the roof.</p>
+      <p class="lede">Eight at Rio is a gated enclave of eight residences on SE 12th Street in Rio Vista, Fort Lauderdale. Each one opens onto a private 25-foot motor court through a full-height glass front. Behind the glass is a double-height gallery about 25 feet clear, tall enough to stack the collection. Over the rear half, a mezzanine set at about 12 feet holds the living level, which looks out across the gallery.</p>
       <div class="figs">
         <div><b>8</b><span>Residences</span></div>
-        <div><b>18′</b><span>Clear first floor</span></div>
+        <div><b>25′</b><span>Clear gallery height</span></div>
         <div><b>Up to 8</b><span>Cars per residence</span></div>
-        <div><b>25′</b><span>Private motor court</span></div>
+        <div><b>12′</b><span>Mezzanine over the rear</span></div>
       </div>
     </div>
   </div>
@@ -278,7 +323,7 @@
       <thead><tr><th>Residence</th><th>Configuration</th><th>Model</th><th>Total area</th><th>Car storage</th><th>Door</th></tr></thead>
       <tbody id="alloc"></tbody>
     </table>
-    <p class="fine" style="margin-top:.1in">Areas, dimensions and car storage are from the conceptual plan. They are approximate and subject to final architecture. Car storage assumes lifts. Rooftop areas are not included.</p>
+    <p class="fine" style="margin-top:.1in">Areas, heights, dimensions and car storage are from the conceptual plans. They are approximate and subject to final architecture. Car storage assumes lifts. Rooftop areas are not included.</p>
   </div>
   <div class="folio"><span>Residences</span><span>05</span></div>
 </section>
@@ -287,11 +332,11 @@
 <section class="page int dark">
   <div class="safe">
     <div class="top">
-      <div><p class="kicker">Interiors · Conceptual</p><h2>Eighteen feet <em>of clear volume.</em></h2></div>
-      <p class="lede" style="font-size:9pt">An 18-foot clear gallery holds lifts and a collection at grade. Upstairs, a glass-railed mezzanine looks down on the cars. Above that, the roof can become an outdoor room with skyline views.</p>
+      <div><p class="kicker">Interiors · Conceptual</p><h2>Twenty-five feet <em>of clear volume.</em></h2></div>
+      <p class="lede" style="font-size:9pt">A double-height gallery about 25 feet clear holds lifts and a collection at the glass. Over the rear, a mezzanine at about 12 feet looks down on the cars. Above that, the roof can become an outdoor room with skyline views.</p>
     </div>
     <div class="grid">
-      <div><div class="img" style="background-image:url('../site/assets/int-volume.jpg')"></div><div class="cap"><span>The gallery</span><i>18′ clear · lifts &amp; collections</i></div></div>
+      <div><div class="img" style="background-image:url('../site/assets/int-volume.jpg')"></div><div class="cap"><span>The gallery</span><i>± 25′ clear · lifts &amp; collections</i></div></div>
       <div><div class="img" style="background-image:url('../site/assets/int-mezzanine.jpg')"></div><div class="cap"><span>The mezzanine</span><i>Entertaining · working · retreat</i></div></div>
       <div><div class="img" style="background-image:url('../site/assets/int-wine.jpg')"></div><div class="cap"><span>The wine vault</span><i>Customization option</i></div></div>
       <div><div class="img" style="background-image:url('../site/assets/int-rooftop.jpg')"></div><div class="cap"><span>The roof</span><i>Rooftop activation option</i></div></div>
@@ -307,7 +352,7 @@
       <p class="kicker">Make It Yours</p>
       <h2>Options, <em>by design.</em></h2>
       <div class="opts">
-        <div><b>01</b><p><strong>Lifts</strong>Stack the collection in the 18′ volume.</p></div>
+        <div><b>01</b><p><strong>Lifts</strong>Stack the collection in the 25′ gallery.</p></div>
         <div><b>02</b><p><strong>Wine vault</strong>A glass-walled cellar that runs the full height.</p></div>
         <div><b>03</b><p><strong>Office</strong>Work on the mezzanine, above the cars.</p></div>
         <div><b>04</b><p><strong>Bar</strong>Entertain in view of the collection.</p></div>
