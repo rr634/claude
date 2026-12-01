@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eight at Rio — Brochure</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* 11" × 8.5" landscape pages, 8 pages (saddle-stitch). Print version carries 0.125" bleed;
+     ?screen renders trimmed pages for email. */
+  :root{
+    --b:.125in;                      /* bleed */
+    --pw:11in; --ph:8.5in;           /* trim size */
+    --m:.6in;                        /* safe margin inside trim */
+    --paper:#F4F1EC; --concrete:#E7E2D9; --ink:#171716; --ink-dim:#5A5852; --ink-faint:#8D8A83;
+    --line:rgba(23,23,22,.16); --steel:#1C1D1E; --bone:#F4F1EC; --bone-dim:#BDB8AF; --bone-faint:#8C8880;
+    --line-d:rgba(244,241,236,.18); --oak:#A9703F;
+  }
+  html.screen{--b:0in}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Inter",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#888}
+  .page{width:calc(var(--pw) + 2*var(--b));height:calc(var(--ph) + 2*var(--b));position:relative;overflow:hidden;background:var(--paper);break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  .safe{position:absolute;left:calc(var(--b) + var(--m));right:calc(var(--b) + var(--m));top:calc(var(--b) + var(--m));bottom:calc(var(--b) + var(--m))}
+  .dark{background:var(--steel);color:var(--bone)}
+  .concrete{background:var(--concrete)}
+  .folio{position:absolute;left:calc(var(--b) + var(--m));right:calc(var(--b) + var(--m));bottom:calc(var(--b) + .32in);display:flex;justify-content:space-between;font-family:"Montserrat",sans-serif;font-size:6.5pt;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint)}
+  .dark .folio{color:var(--bone-faint)}
+  .kicker{font-family:"Montserrat",sans-serif;font-weight:500;font-size:7.5pt;letter-spacing:.42em;text-transform:uppercase;color:var(--ink-faint);display:flex;align-items:center;gap:.16in;margin:0}
+  .kicker::before{content:"";width:.34in;height:.01in;background:var(--oak);display:block}
+  .dark .kicker{color:var(--bone-faint)}
+  h2{font-family:"Montserrat",sans-serif;font-weight:200;font-size:30pt;line-height:1.08;letter-spacing:.01em;margin:.2in 0 0}
+  h2 em{font-style:normal;font-weight:400}
+  h3{font-family:"Montserrat",sans-serif;font-weight:500;font-size:7.5pt;letter-spacing:.24em;text-transform:uppercase;margin:0}
+  p{margin:0}
+  .lede{font-size:10.5pt;line-height:1.65;font-weight:300;color:var(--ink-dim)}
+  .dark .lede{color:var(--bone-dim)}
+  .fine{font-size:6.5pt;line-height:1.5;color:var(--ink-faint)}
+  .dark .fine{color:var(--bone-faint)}
+  .img{background-size:cover;background-position:center;background-repeat:no-repeat}
+  .cap{display:flex;justify-content:space-between;margin-top:.08in;font-family:"Montserrat",sans-serif;font-size:6.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim)}
+  .cap i{font-style:normal;color:var(--ink-faint)}
+  .dark .cap{color:var(--bone-dim)} .dark .cap i{color:var(--bone-faint)}
+
+  /* ---------- 1 · Cover ---------- */
+  .cover .img{position:absolute;inset:0;background-image:url("../site/assets/hero.jpg");background-position:center 62%}
+  .cover .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(214,228,236,.55),rgba(214,228,236,0) 34%),linear-gradient(to top,rgba(23,23,22,.5),rgba(23,23,22,0) 28%)}
+  .cover .wm{position:absolute;left:0;right:0;top:calc(var(--b) + .75in);text-align:center;font-family:"Montserrat",sans-serif;text-transform:uppercase;line-height:1;color:var(--ink)}
+  .cover .wm b{display:block;font-weight:300;font-size:64pt;letter-spacing:.42em;margin-right:-.42em}
+  .cover .wm span{display:block;font-weight:400;font-size:22pt;letter-spacing:.3em;margin:.14in -.3em 0 0}
+  .cover .wm p{margin:.22in 0 0;font-weight:500;font-size:8pt;letter-spacing:.5em}
+  .cover .wm p i{font-style:normal;margin:0 .9em;opacity:.5}
+  .cover .bl{position:absolute;left:calc(var(--b) + var(--m));right:calc(var(--b) + var(--m));bottom:calc(var(--b) + .4in);display:flex;justify-content:space-between;align-items:flex-end;color:#fff;font-family:"Montserrat",sans-serif;font-size:7pt;letter-spacing:.3em;text-transform:uppercase}
+
+  /* ---------- 2 · Idea ---------- */
+  .idea .safe{display:grid;grid-template-columns:1.15fr 1fr;gap:.6in;align-items:start;padding-top:.3in}
+  .idea blockquote{margin:.25in 0 0;font-family:"Montserrat",sans-serif;font-weight:200;font-size:25pt;line-height:1.22;max-width:6in}
+  .idea blockquote em{font-style:normal;font-weight:400}
+  .figs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:.35in}
+  .figs div{padding:.18in 0 .14in;border-bottom:1px solid var(--line)}
+  .figs div:nth-child(odd){padding-right:.15in;border-right:1px solid var(--line)}
+  .figs div:nth-child(even){padding-left:.2in}
+  .figs b{display:block;font-family:"Montserrat",sans-serif;font-weight:200;font-size:28pt;line-height:1}
+  .figs span{display:block;margin-top:.07in;font-size:6.5pt;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint)}
+  .pillars{position:absolute;left:calc(var(--b) + var(--m));right:calc(var(--b) + var(--m));bottom:calc(var(--b) + .75in);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .pillars div{padding:.18in .2in 0 0}
+  .pillars div+div{padding-left:.2in;border-left:1px solid var(--line)}
+  .pillars p{margin-top:.06in;font-size:8pt;line-height:1.45;color:var(--ink-dim)}
+
+  /* ---------- 3 · Architecture ---------- */
+  .arch .safe{display:grid;grid-template-columns:2.7in 1fr;gap:.45in}
+  .arch .col p.lede{margin-top:.2in;font-size:9.5pt}
+  .mats{margin-top:.3in;display:grid;grid-template-columns:1fr 1fr;gap:.14in}
+  .mats .sw{aspect-ratio:1/1;border:1px solid var(--line)}
+  .mats h3{font-size:6pt;margin-top:.07in;letter-spacing:.16em}
+  .sw-concrete{background:radial-gradient(circle at 18% 30%,rgba(0,0,0,.10) 0 1.2px,transparent 1.8px) 0 0/22px 22px,repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 25%),linear-gradient(160deg,#d9d4ca,#c7c0b4 60%,#d3cdc2)}
+  .sw-steel{background:radial-gradient(circle,#c9c3b8 0 2.6px,transparent 3px) 0 0/10px 10px,#1d1e20}
+  .sw-oak{background:repeating-linear-gradient(90deg,rgba(80,40,10,.22) 0 1px,transparent 1px 20%),linear-gradient(90deg,#b98154,#c99466 35%,#ad7445 65%,#c18a5a)}
+  .sw-glass{background:linear-gradient(115deg,rgba(255,255,255,.55) 0 18%,transparent 18% 30%,rgba(255,255,255,.25) 30% 34%,transparent 34%),linear-gradient(90deg,transparent 49%,#1d1e20 49% 51%,transparent 51%),linear-gradient(180deg,#bcd3df,#8fb0c2)}
+  .plates{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:.16in .16in}
+  .plates .wide{grid-column:1/-1}
+  .plates .wide .img{height:2.75in}
+  .plates .half .img{height:2.05in}
+
+  /* ---------- 4 · Site plan ---------- */
+  .plan .safe{display:grid;grid-template-columns:5.6in 1fr;gap:.5in;align-items:start}
+  .plan .planbox{background:#F7F5F0;padding:.12in;margin-top:-.15in}
+  .plan svg{width:100%;height:auto;display:block;font-family:"Montserrat",sans-serif}
+  .plan svg .unit rect.body{fill:#ECE7DE;stroke:#171716;stroke-width:1.6}
+  .data{width:100%;border-collapse:collapse;margin-top:.25in;font-size:8pt}
+  .data th,.data td{padding:.07in 0;border-bottom:1px solid var(--line-d);text-align:left;vertical-align:baseline}
+  .data th{font-weight:400;color:var(--bone-faint);font-size:6.5pt;letter-spacing:.16em;text-transform:uppercase;width:48%}
+  .data td{font-family:"Montserrat",sans-serif;font-weight:300}
+  .legend{display:flex;flex-wrap:wrap;gap:.16in;margin-top:.2in;font-size:6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-faint)}
+  .legend i{display:inline-block;width:.1in;height:.1in;margin-right:.06in;vertical-align:-1px}
+
+  /* ---------- 5 · Residences ---------- */
+  .res .top{display:grid;grid-template-columns:1fr 1fr;gap:.5in;align-items:end}
+  .models{display:grid;grid-template-columns:1fr 1fr;gap:.18in;margin-top:.22in}
+  .model{background:var(--paper);padding:.18in .22in;display:grid;grid-template-columns:.95in 1fr;gap:.22in}
+  .model svg{width:100%;height:auto}
+  .model .tag{font-size:6pt;letter-spacing:.26em;text-transform:uppercase;color:var(--oak)}
+  .model .nm{font-family:"Montserrat",sans-serif;font-weight:200;font-size:20pt;margin:.05in 0 .02in}
+  .model table{width:100%;border-collapse:collapse;margin-top:.1in;font-size:8pt}
+  .model th,.model td{padding:.04in 0;border-top:1px solid var(--line);text-align:left}
+  .model th{font-weight:400;color:var(--ink-faint);font-size:6pt;letter-spacing:.14em;text-transform:uppercase;width:52%}
+  .model td{font-family:"Montserrat",sans-serif}
+  .model tr.t th,.model tr.t td{color:var(--ink);font-weight:500}
+  .alloc{width:100%;border-collapse:collapse;margin-top:.16in;font-size:7.2pt}
+  .alloc th,.alloc td{padding:.035in .1in .035in 0;border-bottom:1px solid var(--line);text-align:left}
+  .alloc thead th{font-family:"Montserrat",sans-serif;font-weight:500;font-size:6pt;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);border-top:1px solid var(--ink)}
+  .alloc td.u{font-family:"Montserrat",sans-serif;font-weight:300;font-size:10pt}
+
+  /* ---------- 6 · Interiors ---------- */
+  .int .safe{display:grid;grid-template-rows:auto 1fr;gap:.25in}
+  .int .top{display:grid;grid-template-columns:1fr 1fr;gap:.5in;align-items:end}
+  .int .grid{display:grid;grid-template-columns:1fr 1fr;gap:.18in .2in}
+  .int .grid .img{height:2.05in}
+
+  /* ---------- 7 · Customization + Rio Vista ---------- */
+  .loc .safe{display:grid;grid-template-columns:1fr 1fr;gap:.5in}
+  .opts{margin-top:.25in;border-top:1px solid var(--line)}
+  .opts div{display:grid;grid-template-columns:.45in 1fr;padding:.11in 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .opts b{font-family:"Montserrat",sans-serif;font-weight:200;font-size:13pt;color:var(--oak)}
+  .opts p{font-size:8pt;color:var(--ink-dim)}
+  .opts p strong{font-family:"Montserrat",sans-serif;font-weight:500;font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-right:.08in}
+  .smalls{display:grid;grid-template-columns:1fr 1fr;gap:.14in;margin-top:.25in}
+  .smalls .img{height:1.25in}
+  .loc .aerial{height:2.75in;margin-top:.25in}
+  .drive{margin-top:.18in;border-top:1px solid var(--line)}
+  .drive div{display:flex;justify-content:space-between;align-items:baseline;padding:.075in 0;border-bottom:1px solid var(--line);font-size:8.5pt}
+  .drive b{font-family:"Montserrat",sans-serif;font-weight:200;font-size:13pt}
+  .drive b small{font-family:"Inter",sans-serif;font-size:5.5pt;letter-spacing:.2em;color:var(--ink-faint);margin-left:.04in;font-weight:500}
+
+  /* ---------- 8 · Back cover ---------- */
+  .back .safe{display:grid;grid-template-columns:1fr 3.3in;gap:.7in;align-items:center}
+  .back .wm{font-family:"Montserrat",sans-serif;text-transform:uppercase;line-height:1}
+  .back .wm b{display:block;font-weight:200;font-size:50pt;letter-spacing:.42em}
+  .back .wm span{display:block;font-weight:400;font-size:18pt;letter-spacing:.3em;margin-top:.12in}
+  .back .lede{margin-top:.35in;max-width:4.6in}
+  .back dl{margin:.35in 0 0;border-top:1px solid var(--line-d);max-width:4.6in}
+  .back dl div{display:flex;justify-content:space-between;padding:.1in 0;border-bottom:1px solid var(--line-d);font-size:8.5pt}
+  .back dt{font-size:6.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-faint)}
+  .back .qr{background:var(--bone);color:var(--ink);padding:.32in .32in .26in;text-align:center}
+  .back .qr img{width:100%;display:block}
+  .back .qr p{margin-top:.16in;font-family:"Montserrat",sans-serif;font-weight:600;font-size:7pt;letter-spacing:.24em;text-transform:uppercase}
+  .back .qr p.url{margin-top:.05in;font-weight:400;font-size:15pt;letter-spacing:.12em;text-transform:none}
+  .back .legal{position:absolute;left:calc(var(--b) + var(--m));right:calc(var(--b) + var(--m));bottom:calc(var(--b) + .45in);font-size:5.6pt;line-height:1.5;color:var(--bone-faint);border-top:1px solid var(--line-d);padding-top:.12in}
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="page cover">
+  <div class="img"></div><div class="fade"></div>
+  <div class="wm"><b>Eight</b><span>At Rio</span><p>Rio Vista<i>|</i>Fort Lauderdale</p></div>
+  <div class="bl"><span>Eight residences</span><span>Conceptual rendering</span></div>
+</section>
+
+<!-- 2 · THE IDEA -->
+<section class="page idea">
+  <div class="safe">
+    <div>
+      <p class="kicker">The Idea</p>
+      <blockquote>Architecture for the collector. <em>A residence built around the car</em>, and finished for the life lived above it.</blockquote>
+    </div>
+    <div>
+      <p class="lede">Eight at Rio is a gated enclave of eight residences on SE 12th Street in Rio Vista, Fort Lauderdale. Each one opens onto a private 25-foot motor court through a full-height glass front. At grade is an 18-foot clear gallery for the collection, sized for lifts. Above it is a mezzanine for living, working and entertaining, with the option to take life up to the roof.</p>
+      <div class="figs">
+        <div><b>8</b><span>Residences</span></div>
+        <div><b>18′</b><span>Clear first floor</span></div>
+        <div><b>Up to 8</b><span>Cars per residence</span></div>
+        <div><b>25′</b><span>Private motor court</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pillars">
+    <div><h3>Eight Residences</h3><p>A limited collection in Rio Vista.</p></div>
+    <div><h3>Three Configurations</h3><p>Interior residences to premier corners.</p></div>
+    <div><h3>Customization</h3><p>Wine vaults, offices, bars and more.</p></div>
+    <div><h3>Prime Location</h3><p>Minutes to Las Olas, downtown, Port Everglades and FLL.</p></div>
+  </div>
+  <div class="folio"><span>Eight at Rio</span><span>02</span></div>
+</section>
+
+<!-- 3 · ARCHITECTURE -->
+<section class="page arch concrete">
+  <div class="safe">
+    <div class="col">
+      <p class="kicker">Architecture</p>
+      <h2>Concrete, steel <em>and light.</em></h2>
+      <p class="lede">Board-formed concrete, wrapped in perforated blackened-steel screens that filter the Florida sun and lined underneath in warm oak. At grade, the residences open entirely: glass galleries that put each collection on quiet display to the court, and to no one else.</p>
+      <div class="mats">
+        <div><div class="sw sw-concrete"></div><h3>Board-formed concrete</h3></div>
+        <div><div class="sw sw-steel"></div><h3>Perforated steel</h3></div>
+        <div><div class="sw sw-oak"></div><h3>Warm oak</h3></div>
+        <div><div class="sw sw-glass"></div><h3>Full-height glass</h3></div>
+      </div>
+    </div>
+    <div class="plates">
+      <div class="wide"><div class="img" style="background-image:url('../site/assets/arch-street.jpg')"></div><div class="cap"><span>Street elevation</span><i>SE 12th Street</i></div></div>
+      <div class="half"><div class="img" style="background-image:url('../site/assets/arch-corner.jpg')"></div><div class="cap"><span>Corner residence</span><i>Model A</i></div></div>
+      <div class="half"><div class="img" style="background-image:url('../site/assets/arch-courtyard.jpg')"></div><div class="cap"><span>Interior court</span><i>Looking inward</i></div></div>
+    </div>
+  </div>
+  <div class="folio"><span>Architecture</span><span>03</span></div>
+</section>
+
+<!-- 4 · SITE PLAN -->
+<section class="page plan dark">
+  <div class="safe">
+    <div class="planbox">{{SITEPLAN_SVG}}</div>
+    <div>
+      <p class="kicker">The Site Plan</p>
+      <h2>Eight residences, <em>one private court.</em></h2>
+      <p class="lede" style="margin-top:.18in;font-size:9pt">Two rows of four across a 25-foot motor court, entered from SE 12th Street. Corner residences anchor each end and interior residences sit between them.</p>
+      <table class="data">
+        <tr><th>Site</th><td>125′ × 135′ · 16,875 SF</td></tr>
+        <tr><th>Zoning</th><td>RML-25 · 8 residential units</td></tr>
+        <tr><th>Rows</th><td>Two, each 40′ deep × 90′ long</td></tr>
+        <tr><th>Motor court</th><td>25′ clear, gated</td></tr>
+        <tr><th>Side yards</th><td>10′ each</td></tr>
+        <tr><th>Guest parking</th><td>At each end of the court</td></tr>
+      </table>
+      <div class="legend">
+        <span><i style="border:1px solid #A9703F;background:repeating-linear-gradient(45deg,#A9703F 0 1px,transparent 1px 3px)"></i>Lift bays</span>
+        <span><i style="background:#A9703F;height:.035in;vertical-align:2px"></i>Garage door</span>
+        <span><i style="background:#F4F1EC"></i>E · Elevator</span>
+      </div>
+      <p class="fine" style="margin-top:.2in">Diagram based on the conceptual site plan. Not to scale. Dimensions approximate and subject to final design and City approvals.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Site Plan</span><span>04</span></div>
+</section>
+
+<!-- 5 · RESIDENCES -->
+<section class="page res concrete">
+  <div class="safe">
+    <div class="top">
+      <div><p class="kicker">The Residences</p><h2>Two models. <em>Three positions.</em></h2></div>
+      <p class="lede" style="font-size:9pt">Model A holds the four corners. At the two street-end corners the plan adds a residential elevator, which makes them the premier corners. Model B fills the four interior positions.</p>
+    </div>
+    <svg width="0" height="0" style="position:absolute"><defs><pattern id="hm" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#A9703F" stroke-opacity=".5" stroke-width="1.2"/></pattern></defs></svg>
+    <div class="models">
+      <div class="model">
+        <svg viewBox="0 0 140 222" fill="none"><rect x="8" y="8" width="124" height="190" stroke="#171716" stroke-width="1.4"/><rect x="12" y="22" width="56" height="128" fill="url(#hm)"/><g stroke="#171716" stroke-opacity=".5"><rect x="16" y="28" width="48" height="52" rx="10"/><rect x="16" y="92" width="48" height="52" rx="10"/><rect x="74" y="28" width="48" height="52" rx="10" stroke-dasharray="3 3"/><rect x="74" y="92" width="48" height="52" rx="10" stroke-dasharray="3 3"/></g><path d="M12 162h116M12 162v32M30 162v32M48 162v32M66 162v32M84 162v32M102 162v32" stroke="#171716" stroke-opacity=".25"/><line x1="132" y1="30" x2="132" y2="142" stroke="#A9703F" stroke-width="4"/><g fill="#171716" fill-opacity=".6" font-family="Montserrat, sans-serif" font-size="8" letter-spacing="1"><text x="70" y="216" text-anchor="middle">25′-1″</text><text x="70" y="182" text-anchor="middle">STAIR</text></g></svg>
+        <div>
+          <span class="tag">Model A · Residences 1, 4, 5, 8</span>
+          <p class="nm">The Corner</p>
+          <table>
+            <tr><th>Frontage × depth</th><td>25′-1″ × 38′-6″</td></tr>
+            <tr><th>First floor · gallery</th><td>951 SF</td></tr>
+            <tr><th>Mezzanine</th><td>511 SF</td></tr>
+            <tr class="t"><th>Total</th><td>1,462 SF</td></tr>
+            <tr><th>Car storage</th><td>Up to 8 (with lifts)</td></tr>
+            <tr><th>Overhead door</th><td>20′</td></tr>
+            <tr><th>Premier corners (1, 5)</th><td>Residential elevator</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="model">
+        <svg viewBox="0 0 140 222" fill="none"><rect x="26" y="8" width="88" height="190" stroke="#171716" stroke-width="1.4"/><rect x="30" y="22" width="40" height="128" fill="url(#hm)"/><g stroke="#171716" stroke-opacity=".5"><rect x="33" y="58" width="34" height="56" rx="9"/><rect x="76" y="58" width="34" height="56" rx="9" stroke-dasharray="3 3"/></g><path d="M30 162h80M30 162v32M48 162v32M66 162v32M84 162v32" stroke="#171716" stroke-opacity=".25"/><line x1="114" y1="50" x2="114" y2="122" stroke="#A9703F" stroke-width="4"/><g fill="#171716" fill-opacity=".6" font-family="Montserrat, sans-serif" font-size="8" letter-spacing="1"><text x="70" y="216" text-anchor="middle">18′-0½″</text><text x="70" y="182" text-anchor="middle">STAIR</text></g></svg>
+        <div>
+          <span class="tag">Model B · Residences 2, 3, 6, 7</span>
+          <p class="nm">The Interior</p>
+          <table>
+            <tr><th>Frontage × depth</th><td>18′-0½″ × 38′-6″</td></tr>
+            <tr><th>First floor · gallery</th><td>688 SF</td></tr>
+            <tr><th>Mezzanine</th><td>316 SF</td></tr>
+            <tr class="t"><th>Total</th><td>1,004 SF</td></tr>
+            <tr><th>Car storage</th><td>Up to 4 (with lifts)</td></tr>
+            <tr><th>Overhead door</th><td>12′</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <table class="alloc">
+      <thead><tr><th>Residence</th><th>Configuration</th><th>Model</th><th>Total area</th><th>Car storage</th><th>Door</th></tr></thead>
+      <tbody id="alloc"></tbody>
+    </table>
+    <p class="fine" style="margin-top:.1in">Areas, dimensions and car storage are from the conceptual plan. They are approximate and subject to final architecture. Car storage assumes lifts. Rooftop areas are not included.</p>
+  </div>
+  <div class="folio"><span>Residences</span><span>05</span></div>
+</section>
+
+<!-- 6 · INTERIORS -->
+<section class="page int dark">
+  <div class="safe">
+    <div class="top">
+      <div><p class="kicker">Interiors · Conceptual</p><h2>Eighteen feet <em>of clear volume.</em></h2></div>
+      <p class="lede" style="font-size:9pt">An 18-foot clear gallery holds lifts and a collection at grade. Upstairs, a glass-railed mezzanine looks down on the cars. Above that, the roof can become an outdoor room with skyline views.</p>
+    </div>
+    <div class="grid">
+      <div><div class="img" style="background-image:url('../site/assets/int-volume.jpg')"></div><div class="cap"><span>The gallery</span><i>18′ clear · lifts &amp; collections</i></div></div>
+      <div><div class="img" style="background-image:url('../site/assets/int-mezzanine.jpg')"></div><div class="cap"><span>The mezzanine</span><i>Entertaining · working · retreat</i></div></div>
+      <div><div class="img" style="background-image:url('../site/assets/int-wine.jpg')"></div><div class="cap"><span>The wine vault</span><i>Customization option</i></div></div>
+      <div><div class="img" style="background-image:url('../site/assets/int-rooftop.jpg')"></div><div class="cap"><span>The roof</span><i>Rooftop activation option</i></div></div>
+    </div>
+  </div>
+  <div class="folio"><span>Interiors</span><span>06</span></div>
+</section>
+
+<!-- 7 · MAKE IT YOURS + RIO VISTA -->
+<section class="page loc">
+  <div class="safe">
+    <div>
+      <p class="kicker">Make It Yours</p>
+      <h2>Options, <em>by design.</em></h2>
+      <div class="opts">
+        <div><b>01</b><p><strong>Lifts</strong>Stack the collection in the 18′ volume.</p></div>
+        <div><b>02</b><p><strong>Wine vault</strong>A glass-walled cellar that runs the full height.</p></div>
+        <div><b>03</b><p><strong>Office</strong>Work on the mezzanine, above the cars.</p></div>
+        <div><b>04</b><p><strong>Bar</strong>Entertain in view of the collection.</p></div>
+        <div><b>05</b><p><strong>Rooftop</strong>Outdoor living with the skyline beyond.</p></div>
+      </div>
+      <div class="smalls">
+        <div><div class="img" style="background-image:url('../site/assets/interior-bar.jpg')"></div><div class="cap"><span>Kitchen &amp; bar</span><i>Finish direction</i></div></div>
+        <div><div class="img" style="background-image:url('../site/assets/interior-bath.jpg')"></div><div class="cap"><span>The bath</span><i>Finish direction</i></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="kicker">Rio Vista · Fort Lauderdale</p>
+      <h2>Quiet streets, <em>minutes from everything.</em></h2>
+      <div class="img aerial" style="background-image:url('../site/assets/aerial-skyline.jpg')"></div>
+      <div class="cap"><span>Rio Vista, looking north to downtown</span></div>
+      <div class="drive">
+        <div><span>Las Olas Boulevard</span><b>~5<small>MIN</small></b></div>
+        <div><span>Downtown &amp; Brightline</span><b>~6<small>MIN</small></b></div>
+        <div><span>Port Everglades &amp; 17th Street marinas</span><b>~8<small>MIN</small></b></div>
+        <div><span>Fort Lauderdale–Hollywood Int'l (FLL)</span><b>~10<small>MIN</small></b></div>
+      </div>
+      <p class="fine" style="margin-top:.08in">Approximate drive times without traffic.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Options · Location</span><span>07</span></div>
+</section>
+
+<!-- 8 · BACK COVER -->
+<section class="page back dark">
+  <div class="safe">
+    <div>
+      <div class="wm"><b>Eight</b><span>At Rio</span></div>
+      <p class="lede">Eight residences on SE 12th Street, Rio Vista. Join the interest list for plans, pricing and timing as they become available.</p>
+      <dl>
+        <div><dt>Web</dt><dd>rio8.com</dd></div>
+        <div><dt>Email</dt><dd>rr@richardrosalaw.com</dd></div>
+        <div><dt>Developer</dt><dd>Richard N. Rosa, P.A.</dd></div>
+      </dl>
+    </div>
+    <div class="qr"><img src="assets/qr-rio8-brochure.svg" alt="QR code linking to rio8.com"><p>Scan for priority access</p><p class="url">rio8.com</p></div>
+  </div>
+  <p class="legal">ORAL REPRESENTATIONS CANNOT BE RELIED UPON AS CORRECTLY STATING THE REPRESENTATIONS OF THE DEVELOPER. FOR CORRECT REPRESENTATIONS, MAKE REFERENCE TO THIS BROCHURE AND TO THE DOCUMENTS REQUIRED BY SECTION 718.503, FLORIDA STATUTES, TO BE FURNISHED BY A DEVELOPER TO A BUYER OR LESSEE. This brochure is for informational purposes only and is not an offer to sell, or a solicitation of an offer to buy, in any jurisdiction where prohibited by law. No offer to sell will be made, and no reservation or contract will be accepted, until the developer has complied with the applicable requirements of Chapter 718, Florida Statutes. All renderings, site plans, diagrams, dimensions, square footages, car-storage capacities, amenities, options and features are conceptual and approximate, have not been approved by any governmental authority, and are subject to change without notice. Square footages may differ from those in the offering documents. Equal Housing Opportunity.</p>
+</section>
+
+<script>
+  if (/[?&]screen\b/.test(location.search)) document.documentElement.classList.add('screen');
+  var b = document.documentElement.classList.contains('screen') ? 0 : 0.125;
+  var st = document.createElement('style');
+  st.textContent = '@page{size:'+(11+2*b)+'in '+(8.5+2*b)+'in;margin:0}';
+  document.head.appendChild(st);
+{{PLAN_JS}}
+  // allocation table
+  (function(){ var tb=document.getElementById('alloc');
+    UNITS.forEach(function(u){ var m=MODELS[u.m], tr=document.createElement('tr');
+      tr.innerHTML='<td class="u">'+pad(u.n)+'</td><td>'+u.cfg+'</td><td>'+u.m+'</td><td>≈ '+fmt(m.total)+' SF</td><td>Up to '+m.cars+'</td><td>'+m.door+'</td>';
+      tb.appendChild(tr); }); })();
+</script>
+</body>
+</html>
