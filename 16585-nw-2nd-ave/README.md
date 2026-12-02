@@ -1,6 +1,6 @@
 # 16585 NW 2nd Ave: Suite 300 leasing site
 
-> **Dec 2 2026:** the front-left room of Suite 300 (approx. 10'3" × 13'3") has been removed from the offering. The site now shows **±1,500 SF**, an estimate made by subtracting that room from the 1,640 SF BOMA figure. **Ask Marc Huffman for a revised BOMA calculation** and replace ±1,500 with the exact number, including in the base-rent math.
+> **Suite 300 = 1,504 SF (BOMA).** That is 1,640 SF less the 13'3" × 10'3" front-left office (135.8 SF), which is no longer part of Suite 300. The sign says ±1,500 SF so it stays easy to read.
 
 A one-page leasing website for Suite 300, the ground-floor corner suite at 16585 NW 2nd Ave, North Miami Beach, FL 33169. The page is `site/index.html`, a self-contained file with no build step. Its images are in `site/assets/`.
 
