@@ -22,3 +22,22 @@ A one-page leasing website for Suite 300, the ground-floor corner suite at 16585
 ```bash
 python3 tools/build_testfit.py
 ```
+
+## APEX brand theme
+The website, one-pagers and sign follow the APEX Capital Realty look, taken from the APEX offering memorandum Josh sent:
+- **Colors:** navy `#0A1240` and royal blue `#295CD6`.
+- **Logo:** `site/assets/apex-logo-white.png` and `apex-logo-navy.png`, extracted from the OM cover.
+- **Fonts** (open licenses, in `site/assets/fonts/`): Hanken Grotesk for body text and Archivo Condensed for headlines. Archivo stands in for APEX's paid Roc Grotesk Condensed. IBM Plex Mono is used for labels.
+
+**Get Josh's or APEX's approval before publishing anything with their logo.**
+
+## Marketing files (`marketing/`)
+- `16585-Suite300-OnePager-Medical.pdf`: landscape letter, medical and dental edition (dental test-fit).
+- `16585-Suite300-OnePager-Office.pdf`: landscape letter, general office edition (office test-fit).
+- `16585-Suite300-Sign-96x48in.pdf`: the 8' × 4' storefront sign.
+
+To rebuild:
+
+```bash
+python3 tools/build_testfit.py && python3 tools/build_onepagers.py && node tools/build_marketing.js
+```

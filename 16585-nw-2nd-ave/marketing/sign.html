@@ -1,37 +1,40 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<title>Suite 300 For Lease sign, 96 x 48 in</title>
+<title>Suite 300 For Lease sign, 96 x 48 in (APEX)</title>
 <style>
+  @font-face{font-family:"Archivo";src:url(../site/assets/fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+  @font-face{font-family:"Plex Mono";src:url(../site/assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500}
   @page{size:96in 48in;margin:0}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:96in;height:48in}
-  body{font-family:"Inter",Helvetica,Arial,sans-serif;background:#0b1e33;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;position:relative;overflow:hidden}
-  .grid{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 .08in,transparent .08in 6in)}
-  .top{position:absolute;left:4in;top:3.4in;right:4in}
-  .tag{display:inline-block;background:#c8202f;font-weight:900;font-size:7.4in;line-height:1;letter-spacing:.04em;padding:.55in .9in .6in;text-transform:uppercase}
-  .h1{font-weight:900;font-size:9.6in;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin-top:1.6in}
-  .row{display:flex;align-items:center;gap:1.4in;margin-top:1.3in}
-  .sf{font-weight:900;font-size:6.2in;line-height:1;letter-spacing:-.02em}
-  .rule{flex:none;width:.3in;height:5.2in;background:#c8202f}
-  .uses{font-weight:800;font-size:3.5in;line-height:1.15;letter-spacing:.06em;text-transform:uppercase;color:#c9d6e3}
-  .band{position:absolute;left:0;right:0;bottom:0;height:12.2in;background:#fff;color:#0b1e33;border-top:.6in solid #c8202f;display:flex;align-items:center;justify-content:space-between;padding:0 4in}
-  .phone{white-space:nowrap;font-weight:900;font-size:8.6in;letter-spacing:-.01em;line-height:1}
-  .who{white-space:nowrap;text-align:right;font-weight:800;font-size:2.3in;line-height:1.2;text-transform:uppercase;letter-spacing:.08em}
-  .who small{display:block;font-size:1.7in;font-weight:600;color:#4a6178;letter-spacing:.1em}
+  body{font-family:"Archivo",Arial,sans-serif;font-stretch:72%;background:#0a1240;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;position:relative;overflow:hidden}
+  .h{font-weight:800;text-transform:uppercase;line-height:.9}
+  .top{position:absolute;left:4in;top:3.6in;right:4in}
+  .tag{display:inline-block;background:#295cd6;font-size:8in;padding:.5in .9in .55in;letter-spacing:.02em}
+  .h1{font-size:12.5in;margin-top:1.3in;letter-spacing:.01em}
+  .row{display:flex;align-items:center;gap:1.4in;margin-top:1.2in}
+  .sf{font-size:8in}
+  .rule{flex:none;width:.3in;height:5.6in;background:#295cd6}
+  .uses{font-family:"Plex Mono",monospace;font-weight:500;font-size:3.1in;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:#c9d2ee}
+  .logo-top{position:absolute;right:4in;top:3.9in;height:6.8in;width:auto}
+  .band{position:absolute;left:0;right:0;bottom:0;height:12.4in;background:#fff;color:#0a1240;border-top:.6in solid #295cd6;display:flex;align-items:center;justify-content:space-between;padding:0 4in}
+  .phone{white-space:nowrap;font-size:10.5in;letter-spacing:.01em}
+  .who{white-space:nowrap;text-align:right;font-family:"Plex Mono",monospace;font-size:1.9in;letter-spacing:.08em;text-transform:uppercase;color:#0a1240;line-height:1.35}
+  .who small{display:block;font-size:1.5in;color:#55607a}
 </style></head>
 <body>
-  <div class="grid"></div>
+  <img class="logo-top" src="../site/assets/apex-logo-white.png" alt="APEX Capital Realty">
   <div class="top">
-    <div class="tag">For Lease</div>
-    <div class="h1">Corner Suite</div>
+    <div class="tag h">For Lease</div>
+    <div class="h1 h">Corner Suite</div>
     <div class="row">
-      <div class="sf">±1,500 SF</div>
+      <div class="sf h">±1,500 SF</div>
       <div class="rule"></div>
       <div class="uses">Medical · Dental<br>Office</div>
     </div>
   </div>
   <div class="band">
-    <div class="phone">954-815-5195</div>
-    <div class="who">Josh Rosa<small>APEX Capital Realty</small></div>
+    <div class="phone h">954-815-5195</div>
+    <div class="who">Josh Rosa<small>Commercial Advisor</small></div>
   </div>
 </body></html>
