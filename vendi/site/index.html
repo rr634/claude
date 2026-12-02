@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Vendí: Sell Your Commercial Property Directly | South Florida</title>
-<meta name="description" content="Vendí buys commercial real estate directly from owners across South Florida: retail, office, mixed-use and small multifamily. Fast, discreet, no listing and no hassle. Sell to Vendí." />
+<title>Sell to Vendí: We Buy Real Estate, Residential &amp; Commercial | South Florida</title>
+<meta name="description" content="Vendí buys real estate directly from owners across South Florida: houses, condos, multifamily, land, retail, office and mixed-use. Any condition, no listing, close on your timeline. Sell to Vendí." />
 <link rel="canonical" href="https://vendicre.com/" />
 <meta name="theme-color" content="#111111" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Sell to Vendí: direct commercial property buyer, South Florida" />
-<meta property="og:description" content="Own retail, office or mixed-use property? Get a direct offer from Vendí. No listing, no showings, close on your timeline." />
+<meta property="og:title" content="Sell to Vendí: we buy residential and commercial real estate in South Florida" />
+<meta property="og:description" content="Own a house, building or land? Get a direct offer from Vendí. No listing, no repairs, close on your timeline." />
 <meta property="og:url" content="https://vendicre.com/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='24' font-family='Arial Black,Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%23ff5a1f'%3Eí%3C/text%3E%3C/svg%3E" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Vendí","alternateName":["VendiCRE","Sell to Vendí"],"url":"https://vendicre.com/","description":"Direct buyer of commercial real estate in South Florida.","areaServed":["Miami-Dade County","Broward County","Palm Beach County"],"telephone":"+1-954-815-5397","address":{"@type":"PostalAddress","streetAddress":"16585 NW 2nd Ave","addressLocality":"North Miami Beach","addressRegion":"FL","postalCode":"33169","addressCountry":"US"}}
+{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Vendí","alternateName":["VendiCRE","Sell to Vendí"],"url":"https://vendicre.com/","description":"Direct buyer of residential and commercial real estate in South Florida, with Vendí Residential and Vendí Commercial divisions.","areaServed":["Miami-Dade County","Broward County","Palm Beach County"],"telephone":"+1-954-815-5397","address":{"@type":"PostalAddress","streetAddress":"16585 NW 2nd Ave","addressLocality":"North Miami Beach","addressRegion":"FL","postalCode":"33169","addressCountry":"US"}}
 </script>
 <style>
   @font-face{font-family:"Archivo";src:url(assets/fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -66,13 +66,21 @@
   .intro h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
   .intro p{font-size:1.08rem;color:var(--muted)}
 
-  .buy{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin-top:40px;background:#fff}
-  .buy div{padding:30px 26px;border-right:1px solid var(--line)}
-  .buy div:last-child{border-right:0}
-  .buy h3{font-size:1.6rem;margin-bottom:.35em}
-  .buy p{margin:0;color:var(--muted);font-size:.95rem}
-  .buy .n{color:var(--sold);margin-bottom:16px;display:block}
 
+  .divs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border:1px solid var(--line)}
+  .div{background:#fff;padding:38px 36px;display:flex;flex-direction:column}
+  .div h3{font-size:clamp(2rem,3.4vw,2.8rem);margin:.25em 0 .5em}
+  .div h3 em{font-style:normal;color:var(--sold)}
+  .div .dhead .mono{color:var(--sold)}
+  .types{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+  .types li{padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+  .div .sit{color:var(--muted);margin:0 0 6px}
+  .div p{color:var(--muted)}
+  .div .btn{align-self:flex-start;margin-top:auto}
+  .dark-div{background:var(--ink);color:#fff}
+  .dark-div .types{border-color:#fff}
+  .dark-div .types li{border-color:rgba(255,255,255,.14)}
+  .dark-div p,.dark-div .sit{color:#bdb8b0}
   .dark{background:var(--ink);color:#fff}
   .dark .intro p{color:#bdb8b0}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
@@ -122,8 +130,8 @@
     nav ul{display:none}
     .strip{grid-template-columns:repeat(2,1fr)}
     .strip div{padding-left:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
-    .buy{grid-template-columns:1fr 1fr}
-    .buy div{border-bottom:1px solid var(--line)}
+    .divs{grid-template-columns:1fr}
+    .types{grid-template-columns:1fr}
     .steps,.why,.sell .wrap,.home{grid-template-columns:1fr}
     .row2{grid-template-columns:1fr}
     section{padding:70px 0}
@@ -137,7 +145,8 @@
   <div class="wrap">
     <a class="wm" href="#top" aria-label="Vendí home">vend<i>í</i></a>
     <ul class="mono">
-      <li><a href="#buy">What we buy</a></li>
+      <li><a href="#residential">Residential</a></li>
+      <li><a href="#commercial">Commercial</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#why">Why Vendí</a></li>
     </ul>
@@ -148,17 +157,18 @@
 <header class="hero" id="top">
   <div class="ghostmark wm" aria-hidden="true">vend<i>í</i></div>
   <div class="wrap">
-    <span class="mono">Vendí · Commercial Real Estate · South Florida</span>
-    <h1>Own commercial property? <em>Sell to Vendí.</em></h1>
-    <p class="lede">We buy retail, office, mixed-use and small multifamily properties directly from owners across Miami-Dade, Broward and Palm Beach. You don't need to list, stage or hold showings, and you close on your timeline.</p>
+    <span class="mono">Vendí · We buy real estate · South Florida</span>
+    <h1>Own real estate? <em>Sell to Vendí.</em></h1>
+    <p class="lede">We buy houses, condos, multifamily, land and commercial buildings directly from owners across Miami-Dade, Broward and Palm Beach. Any condition and any situation, with no listing, no repairs and no showings. You close on your timeline.</p>
     <div class="ctas">
       <a class="btn" href="#sell">Get a direct offer</a>
-      <a class="btn ghost" href="tel:+19548155397">Call 954-815-5397</a>
+      <a class="btn ghost" href="#residential">Residential</a>
+      <a class="btn ghost" href="#commercial">Commercial</a>
     </div>
     <div class="strip">
-      <div><strong>Direct</strong><span>We buy for our own portfolio</span></div>
+      <div><strong>Direct</strong><span>We buy for our own account</span></div>
       <div><strong>Fast</strong><span>Offer in days, not months</span></div>
-      <div><strong>As-is</strong><span>Tenants, vacancy, deferred repairs</span></div>
+      <div><strong>As-is</strong><span>Any condition</span></div>
       <div><strong>Discreet</strong><span>No public listing</span></div>
     </div>
   </div>
@@ -168,14 +178,24 @@
   <div class="wrap">
     <div class="intro">
       <span class="eyebrow mono">What we buy</span>
-      <h2>Small-bay commercial, the way it really is</h2>
-      <p>Neighborhood buildings with tenants on month-to-month leases, a vacant suite, deferred maintenance or an owner who's ready to move on. Those situations are where we're most useful.</p>
+      <h2>Two divisions. One direct buyer.</h2>
+      <p>Whether it's a house you inherited or a building with tenants on month-to-month leases, the process is the same. You get a direct offer from the people who will actually buy, and you close on your timeline.</p>
     </div>
-    <div class="buy">
-      <div><span class="n mono">01</span><h3>Retail</h3><p>Strip and street retail, storefront buildings and neighborhood centers.</p></div>
-      <div><span class="n mono">02</span><h3>Office</h3><p>Small professional and medical office buildings, including multi-tenant buildings.</p></div>
-      <div><span class="n mono">03</span><h3>Mixed-use</h3><p>Retail or office on the ground floor with offices or apartments above.</p></div>
-      <div><span class="n mono">04</span><h3>Multifamily</h3><p>Small apartment buildings and duplex-to-fourplex portfolios.</p></div>
+    <div class="divs">
+      <article class="div" id="residential">
+        <div class="dhead"><span class="mono">Division 01</span><h3>Vendí <em>Residential</em></h3></div>
+        <ul class="types"><li>Single-family homes</li><li>Condos &amp; townhomes</li><li>Duplex to fourplex</li><li>Land &amp; lots</li></ul>
+        <p class="sit mono">Situations we handle</p>
+        <p>Inherited and probate property · Tenant-occupied · Needs major repairs · Code violations or liens · Relocation or divorce · Behind on payments · Tired landlords</p>
+        <a class="btn" href="#sell" data-type="Residential">Sell a home</a>
+      </article>
+      <article class="div dark-div" id="commercial">
+        <div class="dhead"><span class="mono">Division 02</span><h3>Vendí <em>Commercial</em></h3></div>
+        <ul class="types"><li>Retail &amp; storefronts</li><li>Office &amp; medical office</li><li>Mixed-use</li><li>Multifamily (5+ units)</li></ul>
+        <p class="sit mono">Situations we handle</p>
+        <p>Vacancy or below-market leases · Deferred maintenance · Partnership or estate exits · Loan maturity · Owner retirement · Off-market sales</p>
+        <a class="btn" href="#sell" data-type="Commercial">Sell a building</a>
+      </article>
     </div>
   </div>
 </section>
@@ -188,8 +208,8 @@
       <p>No listing agreement and no open houses. One conversation with the people who will actually buy your property.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="k">1</div><h3>Tell us about it</h3><p>Send the address and a few details: tenants, rents and anything that needs work. It takes two minutes.</p></div>
-      <div class="step"><div class="k">2</div><h3>Get a direct offer</h3><p>We review the rent roll and the building and make a clear offer, usually within a few days.</p></div>
+      <div class="step"><div class="k">1</div><h3>Tell us about it</h3><p>Send the address and a few details, such as occupancy, condition and anything that needs work. It takes two minutes.</p></div>
+      <div class="step"><div class="k">2</div><h3>Get a direct offer</h3><p>We review the property, and the rents if there are tenants, and make a clear offer, usually within a few days.</p></div>
       <div class="step"><div class="k">3</div><h3>Close your way</h3><p>Pick your closing date. We handle the paperwork and can work around existing tenants and leases.</p></div>
     </div>
   </div>
@@ -200,13 +220,13 @@
     <div>
       <div class="intro">
         <span class="eyebrow mono">Why Vendí</span>
-        <h2>Owners who've done it themselves</h2>
+        <h2>Owners and investors, not middlemen</h2>
       </div>
       <ul>
-        <li><b>Certainty</b><span>We buy for our own portfolio, so you get no buyer roulette and no deals that fall apart at the last minute.</span></li>
-        <li><b>Experience</b><span>We own and reposition small commercial buildings ourselves and know what tenant issues and deferred repairs really cost.</span></li>
-        <li><b>Transactions</b><span>Experienced, attorney-led closings, with title and paperwork handled cleanly.</span></li>
-        <li><b>Discretion</b><span>Your tenants, neighbors and competitors don't need to know you're selling.</span></li>
+        <li><b>Certainty</b><span>We buy for our own account, so you get no buyer roulette and no deals that fall apart at the last minute.</span></li>
+        <li><b>Experience</b><span>We own, renovate and manage homes and commercial buildings ourselves, so we know what repairs, tenants and title issues really cost.</span></li>
+        <li><b>Transactions</b><span>Attorney-led closings, including probate, estates and title problems, with the paperwork handled cleanly.</span></li>
+        <li><b>Discretion</b><span>Your tenants and neighbors don't need to know you're selling.</span></li>
       </ul>
     </div>
     <div class="quote">
@@ -236,13 +256,16 @@
       <label>Property address<input name="address" required placeholder="Street, city" /></label>
       <div class="row2">
         <label>Property type
-          <select name="type"><option>Retail</option><option>Office</option><option>Mixed-use</option><option>Multifamily</option><option>Other</option></select>
+          <select name="type" id="ptype">
+            <optgroup label="Residential"><option>Single-family home</option><option>Condo / townhome</option><option>Duplex to fourplex</option><option>Land / lot</option></optgroup>
+            <optgroup label="Commercial"><option>Retail</option><option>Office / medical</option><option>Mixed-use</option><option>Multifamily (5+)</option><option>Other commercial</option></optgroup>
+          </select>
         </label>
         <label>Timeline
           <select name="timeline"><option>ASAP</option><option>1–3 months</option><option>3–6 months</option><option>Just exploring</option></select>
         </label>
       </div>
-      <label>Anything we should know?<textarea name="notes" rows="3" placeholder="Tenants, vacancy, repairs, price in mind…"></textarea></label>
+      <label>Anything we should know?<textarea name="notes" rows="3" placeholder="Occupancy, condition, repairs, price in mind…"></textarea></label>
       <button class="btn" type="submit">Request my offer</button>
       <p class="fine">Submitting this form does not obligate you to sell.</p>
     </form>
@@ -254,7 +277,7 @@
     <div class="intro">
       <span class="eyebrow mono">Our home base</span>
       <h2>Find us on NW 2nd Ave</h2>
-      <p>Vendí works out of 16585 NW 2nd Ave in North Miami Beach, a neighborhood commercial building we own and are fully renovating. It's the kind of property we like to buy.</p>
+      <p>Vendí works out of 16585 NW 2nd Ave in North Miami Beach, a neighborhood commercial building we own and are fully renovating. It's exactly the kind of property we buy.</p>
     </div>
     <div class="card">
       <span class="mono">Now leasing in our building</span>
@@ -269,7 +292,7 @@
   <div class="wrap">
     <div>
       <a class="wm" href="#top">vend<i>í</i></a>
-      <div class="mono" style="margin-top:12px">Commercial Real Estate · South Florida</div>
+      <div class="mono" style="margin-top:12px">We buy real estate · Residential · Commercial</div>
     </div>
     <div style="text-align:right">
       <a href="tel:+19548155397">954-815-5397</a> · <a href="https://vendicre.com/">VendiCRE.com</a> · <a href="https://selltovendi.com/">SellToVendi.com</a><br>
@@ -278,6 +301,11 @@
     </div>
   </div>
 </footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('ptype').value = a.dataset.type==='Commercial' ? 'Retail' : 'Single-family home';
+}));
+</script>
 </body>
 </html>

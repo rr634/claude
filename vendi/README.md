@@ -1,4 +1,8 @@
-# Vendí: commercial real estate brand, websites and signage
+# Vendí ("Sell to Vendí"): we buy real estate
+
+Vendí is a direct buyer of residential and commercial real estate in South Florida, with two divisions: **Vendí Residential** (homes, condos, 2–4 units, land) and **Vendí Commercial** (retail, office, mixed-use, 5+ multifamily).
+
+## Brand, websites and signage
 
 Signage for Vendí ("Sell to Vendí"), which will run out of the lockout room and office at 16585 NW 2nd Ave.
 
@@ -7,9 +11,11 @@ Signage for Vendí ("Sell to Vendí"), which will run out of the lockout room an
 - **Colors:** ink `#111111`, warm paper `#F6F3EE`, "sold" orange `#FF5A1F`.
 - **Type:** Archivo Black for the wordmark, Archivo Condensed for headlines, Hanken Grotesk for body text, IBM Plex Mono for labels. All are open-license fonts, shared from `16585-nw-2nd-ave/site/assets/fonts`.
 
-## Files (`signage/`)
-- `Vendi-Door-Decal-24x36in.pdf`: door or window graphic for the Vendí office.
-- `Vendi-Banner-96x48in.pdf`: 8' × 4' storefront or fence banner.
+## Signage (`signage/`)
+All signs are designed from the website's top section: black background, a faint oversized "vendí" mark behind the text, the white "Own real estate?" headline with orange "Sell to Vendí.", and an orange contact bar.
+- `Vendi-Banner-96x48in.pdf`: 8' × 4' storefront or fence banner, with the Direct / Fast / As-is / Discreet strip.
+- `Vendi-Door-Decal-24x36in.pdf`: Vendí office door or window graphic, listing both divisions.
+- `Vendi-Residential-Yard-Sign-24x18in.pdf`: standard corrugated yard sign: "Own a home? Sell to Vendí."
 
 To rebuild:
 

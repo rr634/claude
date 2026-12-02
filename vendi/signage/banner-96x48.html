@@ -1,26 +1,33 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Sell to Vendí banner, 96 x 48 in</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Sell to Vendí banner, 96 x 48 in (from website hero)</title>
 <link rel="stylesheet" href="_brand.css">
 <style>
   @page{size:96in 48in;margin:0}
   html,body{width:96in;height:48in}
-  body{background:var(--paper);color:var(--ink)}
-  .left{position:absolute;left:0;top:0;bottom:0;width:38in;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 4in}
-  .wm{font-size:9.8in}
-  .left .mono{font-size:2in;color:#cfcac2;margin-top:2.2in}
-  .right{position:absolute;left:42.5in;right:4in;top:4.6in;bottom:4in;display:flex;flex-direction:column}
-  .q{font-size:3.9in;color:var(--grey)}
-  .big{font-size:9.2in;margin-top:.7in;line-height:.88}
-  .big em{font-style:normal;color:var(--sold)}
-  .web{margin-top:auto;padding-top:.8in;font-family:"Archivo",sans-serif;font-stretch:80%;font-weight:800;font-size:5.4in;letter-spacing:.005em;white-space:nowrap}
-  .ph{white-space:nowrap;font-size:2.1in;margin-top:.6in;color:#3b3a37}
-  .bar{position:absolute;left:38in;top:0;bottom:0;width:.9in;background:var(--sold)}
+  body{background:var(--ink);color:#fff}
+  .ghost{position:absolute;right:-3in;bottom:-6in;font-size:44in;color:rgba(255,255,255,.04)}
+  .ghost i{color:rgba(255,90,31,.12)}
+  .top{position:absolute;left:4.5in;right:4.5in;top:3.4in;display:flex;justify-content:space-between;align-items:center}
+  .top .wm{font-size:6.6in}
+  .top .mono{font-size:1.7in;color:#cfcac2}
+  .h1{position:absolute;left:4.5in;top:10.6in;font-size:8.8in;line-height:.9}
+  .h1 em{font-style:normal;color:var(--sold)}
+  .strip{position:absolute;left:4.5in;right:4.5in;bottom:9.4in;display:grid;grid-template-columns:repeat(4,1fr);border-top:.08in solid rgba(255,255,255,.2)}
+  .strip div{padding:1.1in 0 0 1.3in;border-left:.08in solid rgba(255,255,255,.2)}
+  .strip div:first-child{padding-left:0;border-left:0}
+  .strip b{display:block;font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:800;font-size:4.4in;text-transform:uppercase;line-height:1}
+  .strip span{font-family:"Hanken Grotesk",sans-serif;font-size:1.7in;color:#bdb8b0}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:7.4in;background:var(--sold);display:flex;align-items:center;justify-content:space-between;padding:0 4.5in}
+  .web{font-family:"Archivo",sans-serif;font-stretch:80%;font-weight:800;font-size:5.2in;white-space:nowrap}
+  .ph{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:800;font-size:5.6in;white-space:nowrap}
 </style></head><body>
-  <div class="left"><div class="wm">vend<i>í</i></div><div class="mono">Commercial<br>Real Estate</div></div>
-  <div class="bar"></div>
-  <div class="right">
-    <div class="q h">Own commercial property?</div>
-    <div class="big h">Sell to<br><em>Vendí.</em></div>
-    <div class="web">SellToVendi.com</div>
-    <div class="ph mono">954-815-5397 &nbsp;·&nbsp; Fast · Direct</div>
+  <div class="ghost wm">vend<i>í</i></div>
+  <div class="top"><div class="wm">vend<i>í</i></div><div class="mono">We buy real estate · Residential · Commercial</div></div>
+  <div class="h1 h">Own real estate?<br><em>Sell to Vendí.</em></div>
+  <div class="strip">
+    <div><b>Direct</b><span>We buy for our own account</span></div>
+    <div><b>Fast</b><span>Offer in days, not months</span></div>
+    <div><b>As-is</b><span>Any condition</span></div>
+    <div><b>Discreet</b><span>No public listing</span></div>
   </div>
+  <div class="bar"><div class="web">SellToVendi.com</div><div class="ph">954-815-5397</div></div>
 </body></html>
