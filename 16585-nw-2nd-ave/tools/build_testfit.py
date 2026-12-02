@@ -1,7 +1,7 @@
 """Builds illustrative furnished test-fit plans for Suite 300 (dental + medical).
 
 Geometry is simplified from the Affordable Floor Plans demising plan; the
-front-left room (approx. 10'3" x 13'3") is excluded from the offering.
+front-left room (approx. 10'3" x 13'3") is not part of Suite 300 and is not drawn.
 Output: site/assets/testfit-dental.svg, site/assets/testfit-medical.svg
 """
 from pathlib import Path
@@ -79,16 +79,12 @@ def build(kind):
     p.room(9, 42, 31, 46, "", "hall")
     p.room(10.3, 46, 15.5, 58, "Restroom", "svc", "ADA", ly=55.6)
     p.room(15.5, 46, 31, 58, "Reception &amp; Waiting", "front", lx=22.2, ly=54.4)
-    # excluded room
-    p.add(f'<rect x="{X(0)}" y="{Y(42)}" width="{10.3*F}" height="{16*F}" fill="url(#hatch)"/>')
-    p.add(f'<text x="{X(5.15)}" y="{Y(49.6)}" class="nx">NOT</text><text x="{X(5.15)}" y="{Y(51)}" class="nx">INCLUDED</text>')
-
     # ---- walls ----
     for w in [(0,0,31,0),(31,0,31,58),(10.3,58,31,58),(0,0,0,42),(0,42,10.3,42),(10.3,42,10.3,58),
               (9,0,9,42),(13,0,13,10.5),(17,0,17,10.5),(13,10.5,31,10.5),(0,13,9,13),(0,26,9,26),
               (13,13,31,13),(13,13,13,42),(13,22.5,31,22.5),(13,32,31,32),(22,32,22,42),(13,42,31,42),
               (10.3,46,31,46),(15.5,46,15.5,58)]:
-        p.wall(*w, w=7 if w in [(0,0,31,0),(31,0,31,58),(10.3,58,31,58),(0,0,0,42)] else 4)
+        p.wall(*w, w=7 if w in [(0,0,31,0),(31,0,31,58),(10.3,58,31,58),(0,0,0,42),(0,42,10.3,42),(10.3,42,10.3,58)] else 4)
     # door openings
     for g in [(9.6,0,12.4,0),(9,2,9,5),(13.3,10.5,16,10.5),(18,10.5,21,10.5),(9,14,9,17),(9,27,9,30),
               (13,14,13,17),(13,24,13,27),(13,33,13,36),(23,42,26,42),(11,46,14,46),(17,46,21,46),(17.2,58,23.8,58)]:
