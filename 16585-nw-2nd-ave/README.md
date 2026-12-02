@@ -1,5 +1,7 @@
 # 16585 NW 2nd Ave: Suite 300 leasing site
 
+> **Dec 2 2026:** the front-left room of Suite 300 (approx. 10'3" × 13'3") has been removed from the offering. The site now shows **±1,500 SF**, an estimate made by subtracting that room from the 1,640 SF BOMA figure. **Ask Marc Huffman for a revised BOMA calculation** and replace ±1,500 with the exact number, including in the base-rent math.
+
 A one-page leasing website for Suite 300, the ground-floor corner suite at 16585 NW 2nd Ave, North Miami Beach, FL 33169. The page is `site/index.html`, a self-contained file with no build step. Its images are in `site/assets/`.
 
 ## Data sources
@@ -13,3 +15,10 @@ A one-page leasing website for Suite 300, the ground-floor corner suite at 16585
 - The availability is shown as **"Now"**.
 - Add exterior photos of the corner and storefront if you have them.
 - The form opens the visitor's email app addressed to Josh. To capture submissions instead, switch it to Formspree or Netlify Forms.
+
+## Furnished test-fit plans
+`site/assets/testfit-dental.svg` and `testfit-medical.svg` are illustrative furnished layouts with 4 operatories or exam rooms. Regenerate them with:
+
+```bash
+python3 tools/build_testfit.py
+```
