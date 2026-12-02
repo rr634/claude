@@ -26,7 +26,7 @@ node vendi/signage/build.js
 ## Confirm before printing
 - Spelling and name: Vendí vs. "VendriCRE" / "VendiCRE".
 - The domain SellToVendi.com, and whether it is registered.
-- The phone number: 954-815-5397, Richard's direct line.
+- The phone number: (305) 735-1709, the Vendí number from the live vendicre.com site.
 - If Vendí will advertise brokerage services for other owners, add the Florida broker or brokerage license line.
 
 ## Websites
