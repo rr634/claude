@@ -12,26 +12,48 @@ const SITE = {
 };
 
 /* ------------------------------------------------------------------
-   LISTINGS — SAMPLE placeholders (shown with a "Sample" badge).
-   cat:   buy | rent | commercial
-   art:   pool-home | ranch | modern | townhome | condo | commercial | warehouse | land
-   price: number (monthly for rentals) or null for "Call for pricing"
+   PHOTOS — free-license Unsplash images used as stand-ins until real
+   listing photography is available. Replace with your own files
+   (e.g. "img/listings/123-main.jpg"). If a photo fails to load, a
+   neutral placeholder with the Majestic monogram shows instead.
+   ------------------------------------------------------------------ */
+const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=75`;
+const PHOTO = {
+  villa:     U("photo-1613490493576-7fde63acd811"),
+  pool:      U("photo-1512917774080-9991f1c4c750"),
+  modern:    U("photo-1600596542815-ffad4c1539a9"),
+  modern2:   U("photo-1600585154340-be6161a56a0c"),
+  family:    U("photo-1564013799919-ab600027ffc6"),
+  suburban:  U("photo-1568605114967-8130f3a36994"),
+  ranch:     U("photo-1500382017468-9049fed747ef"),
+  interior:  U("photo-1600607687939-ce8a6c25118c"),
+  condo:     U("photo-1545324418-cc1a3fa10c00"),
+  retail:    U("photo-1441986300917-64674bd600d8"),
+  office:    U("photo-1497366216548-37526070297c"),
+  warehouse: U("photo-1553413077-190dd305871c")
+};
+
+/* ------------------------------------------------------------------
+   LISTINGS — SAMPLE placeholders (each card is marked "Sample listing").
+   cat:    buy | rent | commercial
+   photo:  key from PHOTO above, or a full image URL/path
+   price:  number (monthly for rentals) or null for "Price upon request"
    status: "For Sale" | "For Rent" | "For Lease" | "Sold"
    ------------------------------------------------------------------ */
 const LISTINGS = [
-  { id: 1,  cat: "buy",        art: "pool-home",  status: "For Sale",  price: 849000,  title: "Pool Home with Summer Kitchen", addr: "Davie, FL", facts: ["4 bd", "3 ba", "2,650 sf", "Pool"] },
-  { id: 2,  cat: "buy",        art: "ranch",      status: "For Sale",  price: 1695000, title: "Equestrian Estate on 2 Acres", addr: "Southwest Ranches, FL", facts: ["5 bd", "4 ba", "Barn", "Paddocks"] },
-  { id: 3,  cat: "buy",        art: "modern",     status: "For Sale",  price: 1249000, title: "Modern New Build", addr: "Weston, FL", facts: ["5 bd", "5 ba", "3,900 sf", "Smart home"] },
-  { id: 4,  cat: "buy",        art: "townhome",   status: "For Sale",  price: 489000,  title: "Bright Corner Townhome", addr: "Cooper City, FL", facts: ["3 bd", "2.5 ba", "1,780 sf", "Garage"] },
-  { id: 5,  cat: "rent",       art: "condo",      status: "For Rent",  price: 3200,    title: "Water-View Condo", addr: "Fort Lauderdale, FL", facts: ["2 bd", "2 ba", "1,150 sf", "Gym"] },
-  { id: 6,  cat: "rent",       art: "townhome",   status: "For Rent",  price: 3650,    title: "Townhome Near Nova Southeastern", addr: "Davie, FL", facts: ["3 bd", "2.5 ba", "Pet-friendly"] },
-  { id: 7,  cat: "commercial", art: "commercial", status: "For Lease", price: null,    title: "University Drive Retail Bay", addr: "Davie, FL", facts: ["1,200–4,800 sf", "High traffic"] },
-  { id: 8,  cat: "commercial", art: "warehouse",  status: "For Sale",  price: null,    title: "Flex Industrial Near I-595", addr: "Davie, FL", facts: ["18,500 sf", "Dock-high"] },
-  { id: 9,  cat: "commercial", art: "land",       status: "For Sale",  price: null,    title: "Development Site", addr: "Broward County, FL", facts: ["2.4 acres", "Verify zoning"] },
-  { id: 10, cat: "buy",        art: "pool-home",  status: "Sold",      price: 765000,  title: "Family Pool Home", addr: "Plantation, FL", facts: ["4 bd", "2 ba", "Just sold"] }
+  { id: 1,  cat: "buy",        photo: "pool",      status: "For Sale",  price: 849000,  title: "Pool Home with Summer Kitchen", addr: "Davie, FL", facts: ["4 Beds", "3 Baths", "2,650 Sq Ft"] },
+  { id: 2,  cat: "buy",        photo: "ranch",     status: "For Sale",  price: 1695000, title: "Equestrian Estate on Two Acres", addr: "Southwest Ranches, FL", facts: ["5 Beds", "4 Baths", "2 Acres", "Barn"] },
+  { id: 3,  cat: "buy",        photo: "modern",    status: "For Sale",  price: 1249000, title: "Contemporary New Construction", addr: "Weston, FL", facts: ["5 Beds", "5 Baths", "3,900 Sq Ft"] },
+  { id: 4,  cat: "buy",        photo: "suburban",  status: "For Sale",  price: 489000,  title: "Updated Corner Townhome", addr: "Cooper City, FL", facts: ["3 Beds", "2.5 Baths", "1,780 Sq Ft"] },
+  { id: 5,  cat: "rent",       photo: "condo",     status: "For Rent",  price: 3200,    title: "Water-View Condominium", addr: "Fort Lauderdale, FL", facts: ["2 Beds", "2 Baths", "1,150 Sq Ft"] },
+  { id: 6,  cat: "rent",       photo: "family",    status: "For Rent",  price: 3650,    title: "Pool Home near Nova Southeastern", addr: "Davie, FL", facts: ["3 Beds", "2 Baths", "1,640 Sq Ft"] },
+  { id: 7,  cat: "commercial", photo: "retail",    status: "For Lease", price: null,    title: "University Drive Retail", addr: "Davie, FL", facts: ["1,200–4,800 Sq Ft", "Retail"] },
+  { id: 8,  cat: "commercial", photo: "warehouse", status: "For Sale",  price: null,    title: "Flex Industrial near I-595", addr: "Davie, FL", facts: ["18,500 Sq Ft", "Dock-high"] },
+  { id: 9,  cat: "commercial", photo: "office",    status: "For Lease", price: null,    title: "Professional Office Suites", addr: "Davie, FL", facts: ["900–6,200 Sq Ft", "Office"] },
+  { id: 10, cat: "buy",        photo: "modern2",   status: "Sold",      price: 765000,  title: "Renovated Pool Residence", addr: "Plantation, FL", facts: ["4 Beds", "2 Baths", "2,210 Sq Ft"] }
 ];
 
-const ART_ALT = { "pool-home": "pool home", ranch: "equestrian ranch", modern: "modern home", townhome: "townhomes", condo: "condo tower", commercial: "retail storefronts", warehouse: "warehouse", land: "land parcel" };
+const photoSrc = p => PHOTO[p] || p;
 const money = n => "$" + n.toLocaleString("en-US");
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -44,26 +66,23 @@ function updateSavedBar() {
   const bar = $("#saved-bar");
   if (!bar) return;
   bar.style.display = favs.size ? "block" : "none";
-  bar.textContent = `♥ ${favs.size} saved ${favs.size === 1 ? "home" : "homes"} — we'll remember them on this device.`;
+  bar.textContent = `${favs.size} saved ${favs.size === 1 ? "property" : "properties"} on this device.`;
 }
 
-function badgeClass(l) {
-  if (l.status === "Sold") return "badge badge--sold";
-  return { buy: "badge badge--sale", rent: "badge badge--rent", commercial: "badge badge--commercial" }[l.cat];
-}
 function priceHTML(l) {
-  if (l.price == null) return `<div class="price">Call <small>for pricing</small></div>`;
-  return `<div class="price">${money(l.price)}${l.cat === "rent" ? " <small>/mo</small>" : ""}</div>`;
+  if (l.price == null) return `<div class="price" style="font-size:1.4rem">Price upon request</div>`;
+  return `<div class="price">${money(l.price)}${l.cat === "rent" ? " <small>/ month</small>" : ""}</div>`;
 }
 function cardHTML(l) {
+  const dark = l.status === "Sold" ? " card-tag--dark" : "";
   return `
   <article class="card reveal">
-    <div class="card-media">
-      <img src="img/${l.art}.svg" alt="Illustration of a ${ART_ALT[l.art]}" loading="lazy">
-      <span class="${badgeClass(l)}">${l.status}</span>
-      <span class="badge badge--sample">Sample</span>
-      <button class="heart${favs.has(l.id) ? " on" : ""}" data-id="${l.id}" aria-label="Save ${l.title}" aria-pressed="${favs.has(l.id)}">
-        <svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"/></svg>
+    <div class="ph">
+      <img src="${photoSrc(l.photo)}" alt="${l.title}" loading="lazy" onerror="this.style.display='none'">
+      <span class="card-tag${dark}">${l.status}</span>
+      <span class="card-sample">Sample listing</span>
+      <button class="save${favs.has(l.id) ? " on" : ""}" data-id="${l.id}" aria-label="Save ${l.title}" aria-pressed="${favs.has(l.id)}">
+        <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.9-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.4-7.5 10.4z"/></svg>
       </button>
     </div>
     <div class="card-body">
@@ -76,7 +95,7 @@ function cardHTML(l) {
 }
 function renderListings(el, items) {
   el.innerHTML = items.map(cardHTML).join("");
-  $$(".heart", el).forEach(h => h.addEventListener("click", () => {
+  $$(".save", el).forEach(h => h.addEventListener("click", () => {
     const id = +h.dataset.id;
     favs.has(id) ? favs.delete(id) : favs.add(id);
     h.classList.toggle("on", favs.has(id));
@@ -211,14 +230,14 @@ function initForms() {
           const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
           if (!r.ok) throw 0;
           form.reset();
-          status.textContent = "🎉 Got it! Someone from our team will reach out shortly.";
-        } catch { status.textContent = "Hmm, that didn't send. Please call or email us directly."; }
+          status.textContent = "Thank you. A member of our team will be in touch shortly.";
+        } catch { status.textContent = "We could not send your message. Please call or email us directly."; }
         status.style.display = "block";
         return;
       }
       const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`).join("\n");
       location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(form.dataset.subject || "Website inquiry")}&body=${encodeURIComponent(body)}`;
-      status.textContent = "Opening your email app… if nothing happens, email us at " + SITE.email;
+      status.textContent = "Opening your email application. If nothing happens, please email " + SITE.email;
       status.style.display = "block";
     });
   });
