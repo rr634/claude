@@ -1,0 +1,11 @@
+@font-face{font-family:"Archivo";src:url(../../16585-nw-2nd-ave/site/assets/fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:"Hanken Grotesk";src:url(../../16585-nw-2nd-ave/site/assets/fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Plex Mono";src:url(../../16585-nw-2nd-ave/site/assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500}
+/* Vendí brand: ink black, warm paper, "sold" orange */
+:root{--ink:#111111;--paper:#f6f3ee;--sold:#ff5a1f;--grey:#8a8680}
+*{box-sizing:border-box;margin:0;padding:0}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;position:relative}
+.wm{font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:900;letter-spacing:-.04em;line-height:.85;text-transform:lowercase}
+.wm i{font-style:normal;color:var(--sold)}
+.mono{font-family:"Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em}
+.h{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:800;text-transform:uppercase;line-height:.92}
