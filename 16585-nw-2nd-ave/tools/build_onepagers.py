@@ -19,7 +19,7 @@ EDITIONS = {
             "Existing plumbing and an ADA restroom",
             "End-cap corner suite with its own street entrance and a rear door",
             "On NW 2nd Ave (SR-9), minutes from I-95 and the Golden Glades Interchange",
-            "Tenant-improvement allowance negotiable",
+            "<b>Room to grow:</b> an additional ±1,000 SF of offices directly above, available as needed",
         ],
         fit="Medical · Dental · Chiropractic · Therapy",
         plan="testfit-dental.svg", plan_label="Dental test-fit: 4 operatories",
@@ -34,7 +34,7 @@ EDITIONS = {
             "Reception at the street entrance, a break room and an ADA restroom",
             "End-cap corner suite with its own street entrance and a rear door",
             "On NW 2nd Ave (SR-9), minutes from I-95 and the Golden Glades Interchange",
-            "Tenant-improvement allowance negotiable",
+            "<b>Room to grow:</b> an additional ±1,000 SF of offices directly above, available as needed",
         ],
         fit="Law · Insurance · Tax &amp; Accounting · Real Estate · Staffing",
         plan="testfit-office.svg", plan_label="Office test-fit: 3 offices, open workspace, conference",
@@ -106,7 +106,7 @@ TEMPLATE = """<!DOCTYPE html>
   <div class="suite h">Suite 300</div>
   <div class="addr h">16585 NW 2nd Ave</div>
   <div class="city mono">North Miami Beach, FL 33169 &nbsp;|&nbsp; NW 2nd Ave (SR-9)</div>
-  <div class="sf"><span class="n h">1,504 SF</span><span class="mono">BOMA rentable<br>Ground-floor corner</span></div>
+  <div class="sf"><span class="n h">1,504 SF</span><span class="mono">BOMA rentable<br>Ground-floor corner<br>+ ±1,000 SF above</span></div>
   <div class="rate">
     <div class="mono">Asking rate</div>
     <div class="v h">$40 PSF + NNN</div>
@@ -131,7 +131,8 @@ TEMPLATE = """<!DOCTYPE html>
       <tr><td>Base rent</td><td>≈ $5,013 / month</td></tr>
       <tr><td>Est. NNN</td><td>$7.00 / SF (≈ $877 / mo)</td></tr>
       <tr><td>Term</td><td>Negotiable</td></tr>
-      <tr><td>Entry</td><td>Double front doors + rear door</td></tr>
+      <tr><td>Expansion</td><td>+ ±1,000 SF offices above</td></tr>
+      <tr><td>TI allowance</td><td>Negotiable</td></tr>
       <tr><td>Zoning · Parking</td><td>BU-2 · On-site lot</td></tr>
       <tr><td>Building</td><td>5,711 SF · 2 stories · renovated</td></tr>
     </table>
