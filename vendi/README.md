@@ -1,4 +1,4 @@
-# Vendí: commercial real estate brand and signage
+# Vendí: commercial real estate brand, websites and signage
 
 Signage for Vendí ("Sell to Vendí"), which will run out of the lockout room and office at 16585 NW 2nd Ave.
 
@@ -22,3 +22,15 @@ node vendi/signage/build.js
 - The domain SellToVendi.com, and whether it is registered.
 - The phone number: 954-815-5397, Richard's direct line.
 - If Vendí will advertise brokerage services for other owners, add the Florida broker or brokerage license line.
+
+## Websites
+| Domain | Folder | What it does |
+|---|---|---|
+| **VendiCRE.com** | `site/` | Main relaunched site: hero, what we buy, how it works, why Vendí, the seller-lead form and a "Now leasing: Suite 300" card. |
+| **SellToVendi.com** | `selltovendi/` | v1 is redirect-only: a 301 from any path to `vendicre.com/#sell`, tagged `utm_source=selltovendi`. |
+
+### Deploy (Netlify; you already use it for DeedGuard)
+1. **VendiCRE.com:** create a new site from this repo with base directory `vendi`. `vendi/netlify.toml` publishes `site/`. Add the domain `vendicre.com` (and `www`) under Domain settings. Turn on **Forms → email notifications** so seller leads reach your inbox.
+2. **SellToVendi.com:** create a second site from this repo with base directory `vendi/selltovendi`. Add the domain `selltovendi.com`. The 301 lives in `vendi/selltovendi/netlify.toml`.
+   - **Simpler alternative:** use your domain registrar's "URL forwarding" (301) from selltovendi.com to `https://vendicre.com/#sell`. That needs no hosting at all.
+3. **Accented domain:** if the registered domain really contains an accent (vendícre.com), it is an internationalized domain (punycode `xn--…`). The site links currently use plain `vendicre.com`; update them if the accented version is the real one.

@@ -1,0 +1,12 @@
+# SellToVendi.com: v1 is a redirect-only site that forwards everything to VendiCRE.com's seller form.
+# Netlify: New site from Git -> this repo -> Base directory = vendi/selltovendi. Publish directory = "." (this folder).
+# The 301 below does the real work (good for SEO); index.html is a fallback for hosts without server redirects.
+[build]
+  base = "vendi/selltovendi"
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "https://vendicre.com/?utm_source=selltovendi&utm_medium=domain#sell"
+  status = 301
+  force = true

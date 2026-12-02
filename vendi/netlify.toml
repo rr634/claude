@@ -1,0 +1,6 @@
+# VendiCRE.com: main Vendí site.
+# Netlify: New site from Git -> this repo -> Base directory = vendi. No build step; publishes ./site.
+# Seller-lead form submissions appear under Site -> Forms (Netlify Forms), with an optional email notification.
+[build]
+  base = "vendi"
+  publish = "site"
