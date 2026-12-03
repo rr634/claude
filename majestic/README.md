@@ -1,6 +1,7 @@
 # Majestic Realty LLC — website
 
 Static website for Majestic Realty LLC (Davie, FL), led by Joelle Eisner.
+Domain: https://majesticrealtyllc.com (canonical URLs, sitemap.xml and robots.txt point here).
 Refined editorial design inspired by luxury-brokerage sites: black and
 white palette, serif display type (Cormorant Garamond) with Inter, full-bleed
 photography, tabbed property search, saveable listings, neighborhood guide,
