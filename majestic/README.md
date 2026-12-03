@@ -23,7 +23,7 @@ No build step — plain HTML/CSS/JS in `site/`. Open `site/index.html` or serve 
 2. **Form delivery** — set `SITE.formEndpoint` to a Formspree/Basin/Getform URL; otherwise the form opens the visitor's email app.
 3. **Listings** — `LISTINGS` array in `site/js/main.js`. Current entries (prices included) are SAMPLES, labeled "Sample" on the cards. Remove the `badge--sample` span in `cardHTML()` once real.
 4. **Office address** — `site/contact.html` (`[Street address…]`).
-5. **Joelle Eisner** — headshot (`site/img/joelle-eisner.jpg`; see comments in `index.html` / `about.html`), confirm title ("Team Leader"), confirm the quote on the home page ("Every client deserves clear advice…") is OK to attribute to her, and add bio in `about.html`.
+5. **Joelle Eisner** — headshot is in (`site/img/joelle-eisner.jpg`, upscaled from a 260×208 original; swap in a high-resolution version for sharper display), confirm title ("Team Leader"), confirm the quote on the home page ("Every client deserves clear advice…") is OK to attribute to her, and add bio in `about.html`.
 6. **Team** — placeholder members in `about.html`.
 7. **Photos** — pages currently hotlink free-license Unsplash stock photos as stand-ins (listing photos: `PHOTO` map in `site/js/main.js`; page photos: the `images.unsplash.com` URLs in each HTML file). Replace with real listing/office photography. Any photo that fails to load falls back to a neutral panel with the M monogram.
 8. **License line** — footer states "Licensed Real Estate Broker, State of Florida"; confirm wording / add license number.
