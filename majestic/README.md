@@ -18,6 +18,9 @@ No build step — plain HTML/CSS/JS in `site/`. Open `site/index.html` or serve 
 - `commercial.html` — commercial services + listings
 - `about.html` — Joelle Eisner, team, values
 - `contact.html` — contact details + inquiry form
+- `property.html` — property detail page (`?id=N`), built from the `LISTINGS` data
+- `privacy.html` — privacy policy (template; review before launch)
+- `404.html` — not-found page
 
 ## Fill in before launch
 1. **Phone & email** — `site/js/main.js`, `SITE` object at the top (used on every page).
